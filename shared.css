@@ -1,0 +1,24 @@
+.app-clickable { cursor: pointer; }
+.app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 92px;
+  z-index: 9999;
+  max-width: calc(100% - 40px);
+  transform: translateX(-50%) translateY(12px);
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: rgba(38, 48, 50, .94);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.app-toast.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+.app-selected-answer { outline: 4px solid #ffd84d; outline-offset: 2px; }
+@media print {
+  .app-toast, nav, header, #print-tip { display: none !important; }
+}

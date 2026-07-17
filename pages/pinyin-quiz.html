@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>拼音听音练习 - 哆咪的小书包</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#19722b",
+                        "on-primary-fixed-variant": "#474744",
+                        "on-surface": "#1f1b15",
+                        "secondary-container": "#9cf49c",
+                        "surface-variant": "#eae1d6",
+                        "primary-fixed-dim": "#c8c6c3",
+                        "secondary": "#126d27",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#c2e8ff",
+                        "primary-fixed": "#e4e2de",
+                        "secondary-fixed": "#9ff79f",
+                        "on-surface-variant": "#454742",
+                        "on-tertiary-fixed-variant": "#004d67",
+                        "on-error-container": "#93000a",
+                        "background": "#fff8f3",
+                        "primary-container": "#fffdf9",
+                        "on-primary-fixed": "#1b1c1a",
+                        "on-secondary-fixed-variant": "#005318",
+                        "inverse-primary": "#c8c6c3",
+                        "on-secondary-fixed": "#002105",
+                        "surface": "#fff8f3",
+                        "error": "#ba1a1a",
+                        "outline": "#767872",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#eae1d6",
+                        "surface-container-low": "#fcf2e7",
+                        "surface-bright": "#fff8f3",
+                        "on-tertiary-fixed": "#001e2b",
+                        "inverse-surface": "#343029",
+                        "on-background": "#1f1b15",
+                        "outline-variant": "#c6c7c0",
+                        "surface-dim": "#e2d9ce",
+                        "tertiary-fixed-dim": "#75d1ff",
+                        "on-tertiary-container": "#007ea7",
+                        "surface-tint": "#5e5e5c",
+                        "inverse-on-surface": "#f9efe4",
+                        "on-primary-container": "#757572",
+                        "primary": "#5e5e5c",
+                        "tertiary": "#006688",
+                        "secondary-fixed-dim": "#83da85",
+                        "surface-container": "#f6ece2",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-gap-lg": "24px",
+                        "stack-gap-sm": "8px",
+                        "container-margin": "20px",
+                        "stack-gap-md": "16px",
+                        "kid-touch-target": "56px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "label-lg": ["Be Vietnam Pro"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-sm-mobile": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+        .ripple-effect::before, .ripple-effect::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 50%;
+            background: currentColor;
+            z-index: -1;
+            animation: ripple 2s infinite ease-out;
+        }
+        .ripple-effect::after {
+            animation-delay: 1s;
+        }
+        
+        .pinyin-card {
+            box-shadow: 0 4px 0px 0px rgba(0,0,0,0.1);
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .pinyin-card:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0px 0px rgba(0,0,0,0.1);
+        }
+        .pinyin-card.selected {
+            border: 4px solid #126d27;
+            background-color: #9cf49c;
+        }
+
+        .buddy-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .check-btn {
+            box-shadow: 0 6px 0 #005318;
+        }
+        .check-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #005318;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<link rel="stylesheet" href="../shared.css">
+<style>
+@media (max-width: 767px) {
+  .quiz-page { height: 100dvh; min-height: 0; overflow: hidden; }
+  .quiz-page > header { flex: 0 0 auto; padding-top: .5rem; padding-bottom: .5rem; }
+  .quiz-page > main { min-height: 0; padding-top: .5rem; padding-bottom: .25rem; }
+  .quiz-page main > .mb-stack-gap-lg { margin-bottom: .5rem; }
+  .quiz-page main > .mb-stack-gap-lg p { margin-top: .25rem; }
+  .quiz-page #audio-play { width: 5.5rem; height: 5.5rem; }
+  .quiz-page #audio-play .material-symbols-outlined { font-size: 2.75rem !important; }
+  .quiz-page main > .grid { gap: .625rem; }
+  .quiz-page .pinyin-card { height: 5.25rem; border-radius: 1.5rem; font-size: 2.25rem; }
+  .quiz-page main > .mt-stack-gap-lg { margin-top: .5rem; }
+  .quiz-page > footer { flex: 0 0 auto; margin-bottom: 4rem; padding: .5rem 1rem; border-radius: 1.5rem 1.5rem 0 0; }
+  .quiz-page #check-btn { height: 3.25rem; }
+  .quiz-page > nav { height: 4rem; }
+}
+</style>
+</head>
+<body class="quiz-page bg-background text-on-surface min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- Top App Bar (Header) -->
+<header class="bg-surface docked full-width top-0 z-40 shadow-[0px_4px_20px_rgba(93,87,79,0.08)] flex justify-between items-center px-container-margin py-4 w-full">
+<div class="flex items-center gap-3">
+<button aria-label="返回今日计划" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-opacity active:scale-95" onclick="location.href='today.html'">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<div class="w-32 h-3 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full transition-all duration-500" style="width: 40%"></div>
+</div>
+<span class="font-label-sm text-label-sm-mobile text-on-surface-variant">4/10</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-error-container text-on-error-container px-3 py-1.5 rounded-full border-b-2 border-error/20">
+<span class="material-symbols-outlined text-error mr-1" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-headline-md-mobile text-headline-md-mobile">5</span>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-primary-fixed overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A profile picture of a young child smiling, wearing a blue school cap, clean cartoon style, studio lighting, soft colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEBVTHyAOMfNcy7IWsB-Cchpc4lwlw1_4ngvbsB4R3DLZ4Acphtw0G2O0pJME8zbW2TL_O3okb8F2TWblSnPRYQLMKi6HPAb81Q2a_KVKhkPGEzV9KcYuPGk4bj4x9gA-eOLrCfNJWHiA_nEY1hnLHB1zO4z-HyXVnodcmihIu7Us1CruDB7bTQeD4FmJtnIGZulmTNM55UTImH7cg6eR7DZYgkrPLtbYiUs94wrtsylgt57lyKe3lizfI_5M2Dr5xCARFJJ4MzOk"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow flex flex-col items-center justify-center px-container-margin py-stack-gap-lg relative">
+<!-- Backpack Buddy Character (Instructional Guide) -->
+<div class="absolute top-4 right-6 w-24 h-24 buddy-float z-10 pointer-events-none sm:w-32 sm:h-32">
+<img alt="Backpack Buddy" class="draggable-mascot w-full h-full drop-shadow-xl touch-none select-none cursor-grab" draggable="false" src="../assets/backpack-character-v2.png"/>
+<!-- Speech Bubble -->
+<div class="absolute -left-36 top-0 bg-white p-3 rounded-2xl shadow-lg border border-surface-variant text-label-lg font-headline-md max-w-[140px] hidden sm:block">
+                听一听，<br/>选出正确的拼音！
+                <div class="absolute right-[-8px] top-4 w-0 h-0 border-t-8 border-t-transparent border-l-8 border-l-white border-b-8 border-b-transparent"></div>
+</div>
+</div>
+<!-- Audio Player Section -->
+<div class="mb-stack-gap-lg flex flex-col items-center">
+<div class="relative group">
+<!-- Ripple Effect Elements -->
+<div class="absolute inset-0 bg-secondary/20 rounded-full ripple-effect"></div>
+<button class="relative w-32 h-32 sm:w-40 sm:h-40 bg-secondary text-white rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform" id="audio-play">
+<span class="material-symbols-outlined text-[64px] sm:text-[80px]" style="font-variation-settings: 'FILL' 1;">volume_up</span>
+</button>
+</div>
+<p class="mt-4 font-headline-md-mobile text-headline-md-mobile text-secondary font-bold tracking-wide">点击听发音</p>
+</div>
+<!-- Options Grid (Bento Pattern influenced but focused for kids) -->
+<div class="grid grid-cols-2 gap-4 w-full max-w-md">
+<!-- Option B -->
+<button class="pinyin-card bg-white border-2 border-surface-container-highest rounded-[32px] h-32 flex items-center justify-center text-primary font-headline-xl text-[48px] hover:bg-surface-container-low transition-colors" onclick="selectOption(this, 'b')">
+                b
+            </button>
+<!-- Option P -->
+<button class="pinyin-card bg-white border-2 border-surface-container-highest rounded-[32px] h-32 flex items-center justify-center text-primary font-headline-xl text-[48px] hover:bg-surface-container-low transition-colors" onclick="selectOption(this, 'p')">
+                p
+            </button>
+<!-- Option M -->
+<button class="pinyin-card bg-white border-2 border-surface-container-highest rounded-[32px] h-32 flex items-center justify-center text-primary font-headline-xl text-[48px] hover:bg-surface-container-low transition-colors" onclick="selectOption(this, 'm')">
+                m
+            </button>
+<!-- Option F -->
+<button class="pinyin-card bg-white border-2 border-surface-container-highest rounded-[32px] h-32 flex items-center justify-center text-primary font-headline-xl text-[48px] hover:bg-surface-container-low transition-colors" onclick="selectOption(this, 'f')">
+                f
+            </button>
+</div>
+<!-- Secondary Action -->
+<div class="mt-stack-gap-lg">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-secondary transition-colors font-label-lg active:scale-95">
+<span class="material-symbols-outlined">replay</span>
+<span>再听一次</span>
+</button>
+</div>
+</main>
+<!-- Bottom Controls Area -->
+<footer class="p-container-margin pb-5 mb-24 md:mb-0 bg-surface-container-low rounded-t-[40px] flex flex-col items-center gap-4 z-20">
+<button class="check-btn w-full max-w-md h-kid-touch-target bg-secondary text-white rounded-full font-headline-lg-mobile text-headline-lg-mobile flex items-center justify-center gap-2 transition-all duration-150 disabled:opacity-50 disabled:bg-primary-fixed-dim disabled:shadow-none" disabled="" id="check-btn">
+<span>检查答案</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</footer>
+<!-- Bottom Navigation Bar (Optional UI context) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-kid-touch-target bg-surface-container-low/80 backdrop-blur-md md:hidden">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm-mobile">首页</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">event_note</span>
+<span class="font-label-sm text-label-sm-mobile">今日计划</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-sm text-label-sm-mobile">资料</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm-mobile">我的</span>
+</div>
+</nav>
+<script>
+        let selectedValue = null;
+
+        function selectOption(element, val) {
+            // Remove selection from others
+            document.querySelectorAll('.pinyin-card').forEach(el => {
+                el.classList.remove('selected', 'bg-secondary-container', 'text-on-secondary-container');
+                el.classList.add('bg-white', 'text-primary');
+            });
+
+            // Add selection to current
+            element.classList.add('selected', 'bg-secondary-container', 'text-on-secondary-container');
+            element.classList.remove('bg-white', 'text-primary');
+            
+            selectedValue = val;
+            
+            // Enable Check Button
+            const checkBtn = document.getElementById('check-btn');
+            checkBtn.disabled = false;
+            checkBtn.classList.remove('opacity-50', 'bg-primary-fixed-dim');
+            checkBtn.classList.add('bg-secondary');
+        }
+
+        // Simple button active visual feedback
+        document.getElementById('audio-play').addEventListener('click', function() {
+            this.classList.add('scale-110');
+            setTimeout(() => this.classList.remove('scale-110'), 200);
+        });
+
+        // Check Answer Interaction
+        document.getElementById('check-btn').addEventListener('click', function() {
+            if (selectedValue === 'b') {
+                alert('太棒了！你答对啦！🌟');
+            } else {
+                alert('哎呀，再听听看，加油哦！🎒');
+            }
+        });
+    </script>
+<script src="../shared.js"></script>
+</body></html>

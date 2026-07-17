@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover, viewport-fit=cover" name="viewport"/>
+<title>哆咪的小书包 - 我的</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#19722b",
+                        "on-primary-fixed-variant": "#474744",
+                        "on-surface": "#1f1b15",
+                        "secondary-container": "#9cf49c",
+                        "surface-variant": "#eae1d6",
+                        "primary-fixed-dim": "#c8c6c3",
+                        "secondary": "#126d27",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#c2e8ff",
+                        "primary-fixed": "#e4e2de",
+                        "secondary-fixed": "#9ff79f",
+                        "on-surface-variant": "#454742",
+                        "on-tertiary-fixed-variant": "#004d67",
+                        "on-error-container": "#93000a",
+                        "background": "#fff8f3",
+                        "primary-container": "#fffdf9",
+                        "on-primary-fixed": "#1b1c1a",
+                        "on-secondary-fixed-variant": "#005318",
+                        "inverse-primary": "#c8c6c3",
+                        "on-secondary-fixed": "#002105",
+                        "surface": "#fff8f3",
+                        "error": "#ba1a1a",
+                        "outline": "#767872",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#eae1d6",
+                        "surface-container-low": "#fcf2e7",
+                        "surface-bright": "#fff8f3",
+                        "on-tertiary-fixed": "#001e2b",
+                        "inverse-surface": "#343029",
+                        "on-background": "#1f1b15",
+                        "outline-variant": "#c6c7c0",
+                        "surface-dim": "#e2d9ce",
+                        "tertiary-fixed-dim": "#75d1ff",
+                        "on-tertiary-container": "#007ea7",
+                        "surface-tint": "#5e5e5c",
+                        "inverse-on-surface": "#f9efe4",
+                        "on-primary-container": "#757572",
+                        "primary": "#5e5e5c",
+                        "tertiary": "#006688",
+                        "secondary-fixed-dim": "#83da85",
+                        "surface-container": "#f6ece2",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-gap-lg": "24px",
+                        "stack-gap-sm": "8px",
+                        "container-margin": "20px",
+                        "stack-gap-md": "16px",
+                        "kid-touch-target": "56px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "label-lg": ["Be Vietnam Pro"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-sm-mobile": ["10px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #fff8f3;
+            color: #1f1b15;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .backpack-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(224, 220, 208, 0.5);
+        }
+            .profile-field{position:relative;display:flex;align-items:center;width:max-content;max-width:100%}
+        .profile-field .material-symbols-outlined{position:absolute;right:10px;font-size:17px;pointer-events:none;color:#66736d}
+        .profile-name-input{width:170px;max-width:55vw;border:0;border-radius:12px;background:#f7fbff;padding:8px 36px 8px 10px;font-size:20px;line-height:28px;font-weight:800;color:#1f1b15}
+        .profile-month-input{width:150px;border:0;border-radius:9999px;background:#fcf2e7;padding:7px 10px;font-size:12px;font-weight:700;color:#454742}
+        .profile-name-input:hover,.profile-month-input:hover{background:#eef8f1}
+        .profile-name-input:focus,.profile-month-input:focus{outline:2px solid #83da85;outline-offset:2px;background:#fff}
+        .profile-save-note{font-size:11px;color:#19722b;margin-top:8px;min-height:16px}
+    </style>
+<link rel="stylesheet" href="../shared.css">
+</head>
+<body class="min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="bg-surface sticky top-0 z-40 flex justify-between items-center px-container-margin py-4 w-full shadow-[0px_4px_20px_rgba(93,87,79,0.08)]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A soft, watercolor-style profile illustration of a cheerful young child with bright eyes and a gentle smile, set against a warm cream background that matches the app's tactile and minimalist aesthetic. The lighting is bright and natural, evoking a sense of growth and childhood innocence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO12paowzMHbQRiWlx7KWf4Ogub65e0KZVP5Ty3SMwqAchfvnZAhuzLgtm_XSCiWWMdEBQABHWbdFgBvDCJ2FRuVdizQkOlGIk9DJu2wckS4qKw8GyPtxUExkbe5iXlbcTifb0eksZ_6FL2BIj4snE0Uz-_E6zixYMW8xmaVBSVtbXlt56iOyOv_aCAkQ7ICyLJtMgLCJFfUaTcMgWHykHUbdRZmI63jOASavyt6W1ZN9IT8mq6_nld50PmS9l6u0JefdFVIffREA"/>
+</div>
+<h1 class="font-headline-md-mobile text-headline-md-mobile text-primary">我的成长书包</h1>
+</div>
+<span class="text-on-primary-container text-label-sm-mobile font-label-sm">入学倒计时 120天</span>
+</header>
+<main class="px-container-margin mt-stack-gap-lg space-y-stack-gap-lg">
+<!-- Profile Section -->
+<section class="relative bg-white rounded-[24px] p-6 shadow-[0px_4px_20px_rgba(93,87,79,0.08)] overflow-hidden">
+<div class="flex items-start justify-between">
+<div>
+<label class="profile-field mb-2" aria-label="孩子昵称">
+<input id="child-nickname" class="profile-name-input" type="text" value="小豆豆" maxlength="12" placeholder="输入孩子昵称">
+<span class="material-symbols-outlined">edit</span>
+</label>
+<div class="flex flex-wrap gap-2 items-center">
+<label class="profile-field" aria-label="入学月份">
+<input id="enrollment-month" class="profile-month-input" type="month" value="2025-09">
+</label>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container font-label-sm text-label-sm rounded-full">大班上学期</span>
+</div>
+<p id="profile-save-note" class="profile-save-note" aria-live="polite">点击上方内容即可修改，修改后自动保存</p>
+</div>
+<div class="backpack-float">
+<img alt="Backpack Buddy" class="draggable-mascot w-20 h-20 object-contain touch-none select-none cursor-grab" draggable="false" src="../assets/backpack-character-v2.png"/>
+</div>
+</div>
+<!-- Progress Metaphor: The Stepping Stones -->
+<div class="mt-8">
+<div class="flex items-center justify-between px-2 mb-2">
+<span class="text-label-sm text-outline font-label-sm">学前准备进度</span>
+<span class="text-label-sm text-secondary font-bold">成长中</span>
+</div>
+<div class="flex gap-2 h-3">
+<div class="flex-1 bg-secondary rounded-full"></div>
+<div class="flex-1 bg-secondary rounded-full"></div>
+<div class="flex-1 bg-secondary-container rounded-full"></div>
+<div class="flex-1 bg-surface-container-highest rounded-full"></div>
+<div class="flex-1 bg-surface-container-highest rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Functional Bento Grid -->
+<section class="grid grid-cols-1 gap-stack-gap-md">
+<!-- Main Actions -->
+<div class="grid grid-cols-2 gap-stack-gap-md">
+<button class="flex flex-col items-center justify-center bg-white p-6 rounded-[24px] shadow-[0px_4px_20px_rgba(93,87,79,0.08)] active:scale-95 transition-transform hover:bg-surface-variant/20">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">event_note</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">今日计划设置</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-white p-6 rounded-[24px] shadow-[0px_4px_20px_rgba(93,87,79,0.08)] active:scale-95 transition-transform hover:bg-surface-variant/20">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-highest flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-on-surface-variant">edit_note</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">纠错与建议</span>
+</button>
+</div>
+<!-- Single Full-Width Action -->
+<button class="flex items-center justify-between bg-white px-6 py-5 rounded-[24px] shadow-[0px_4px_20px_rgba(93,87,79,0.08)] active:scale-95 transition-transform hover:bg-surface-variant/20">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">verified_user</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">隐私说明与政策</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+</section>
+<!-- Support Info -->
+<section class="bg-surface-container-low rounded-[24px] p-6 border border-outline-variant/30">
+<div class="flex gap-4 items-center mb-4">
+<div class="p-2 bg-white rounded-xl shadow-sm">
+<span class="material-symbols-outlined text-primary">eco</span>
+</div>
+<h3 class="font-headline-md-mobile text-headline-md-mobile text-primary">纯净成长环境</h3>
+</div>
+<p class="text-body-md text-on-surface-variant font-body-md leading-relaxed">
+                这里没有烦人的广告和商业诱导。我们专注于<span id="support-child-name">小豆豆</span>的每一个微小进步，用科学与陪伴守护孩子从幼儿园到小学的平稳过渡。
+            </p>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-kid-touch-target bg-surface-container-low shadow-[0px_-2px_10px_rgba(0,0,0,0.05)] rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/50 transition-colors">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm-mobile text-label-sm-mobile">首页</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/50 transition-colors">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-label-sm-mobile text-label-sm-mobile">今日计划</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/50 transition-colors">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-sm-mobile text-label-sm-mobile">资料</span>
+</button>
+<!-- Active Tab: Profile/我的 -->
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm-mobile text-label-sm-mobile">我的</span>
+</button>
+</nav>
+<script>
+        const profileStorageKey = 'domi-child-profile';
+        const nicknameInput = document.getElementById('child-nickname');
+        const monthInput = document.getElementById('enrollment-month');
+        const saveNote = document.getElementById('profile-save-note');
+        const supportName = document.getElementById('support-child-name');
+
+        try {
+            const savedProfile = JSON.parse(localStorage.getItem(profileStorageKey) || '{}');
+            if (savedProfile.nickname) nicknameInput.value = savedProfile.nickname;
+            if (savedProfile.enrollmentMonth) monthInput.value = savedProfile.enrollmentMonth;
+        } catch {}
+
+        function saveProfile() {
+            const nickname = nicknameInput.value.trim() || '小朋友';
+            nicknameInput.value = nickname;
+            supportName.textContent = nickname;
+            try {
+                localStorage.setItem(profileStorageKey, JSON.stringify({
+                    nickname,
+                    enrollmentMonth: monthInput.value
+                }));
+                saveNote.textContent = '已自动保存';
+            } catch {
+                saveNote.textContent = '本次修改已生效';
+            }
+        }
+
+        supportName.textContent = nicknameInput.value.trim() || '小朋友';
+        nicknameInput.addEventListener('change', saveProfile);
+        nicknameInput.addEventListener('blur', saveProfile);
+        monthInput.addEventListener('change', saveProfile);
+
+        // Micro-interactions for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('touchstart', () => {
+                btn.style.transform = 'scale(0.96)';
+            });
+            btn.addEventListener('touchend', () => {
+                btn.style.transform = 'scale(1)';
+            });
+        });
+
+        // Simple parallax-like float on scroll for the character
+        window.addEventListener('scroll', () => {
+            const character = document.querySelector('.backpack-float');
+            if (character) {
+                const scrolled = window.scrollY;
+                character.style.transform = `translateY(${scrolled * 0.05}px)`;
+            }
+        });
+    </script>
+<script src="../shared.js"></script>
+</body></html>

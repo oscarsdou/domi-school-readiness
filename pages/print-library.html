@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>哆咪的小书包 - 打印资料库</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#19722b",
+                        "on-primary-fixed-variant": "#474744",
+                        "on-surface": "#1f1b15",
+                        "secondary-container": "#9cf49c",
+                        "surface-variant": "#eae1d6",
+                        "primary-fixed-dim": "#c8c6c3",
+                        "secondary": "#126d27",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#c2e8ff",
+                        "primary-fixed": "#e4e2de",
+                        "secondary-fixed": "#9ff79f",
+                        "on-surface-variant": "#454742",
+                        "on-tertiary-fixed-variant": "#004d67",
+                        "on-error-container": "#93000a",
+                        "background": "#fff8f3",
+                        "primary-container": "#fffdf9",
+                        "on-primary-fixed": "#1b1c1a",
+                        "on-secondary-fixed-variant": "#005318",
+                        "inverse-primary": "#c8c6c3",
+                        "on-secondary-fixed": "#002105",
+                        "surface": "#fff8f3",
+                        "error": "#ba1a1a",
+                        "outline": "#767872",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#eae1d6",
+                        "surface-container-low": "#fcf2e7",
+                        "surface-bright": "#fff8f3",
+                        "on-tertiary-fixed": "#001e2b",
+                        "inverse-surface": "#343029",
+                        "on-background": "#1f1b15",
+                        "outline-variant": "#c6c7c0",
+                        "surface-dim": "#e2d9ce",
+                        "tertiary-fixed-dim": "#75d1ff",
+                        "on-tertiary-container": "#007ea7",
+                        "surface-tint": "#5e5e5c",
+                        "inverse-on-surface": "#f9efe4",
+                        "on-primary-container": "#757572",
+                        "primary": "#5e5e5c",
+                        "tertiary": "#006688",
+                        "secondary-fixed-dim": "#83da85",
+                        "surface-container": "#f6ece2",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-gap-lg": "24px",
+                        "stack-gap-sm": "8px",
+                        "container-margin": "20px",
+                        "stack-gap-md": "16px",
+                        "kid-touch-target": "56px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "label-lg": ["Be Vietnam Pro"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-sm-mobile": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #fff8f3;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .backpack-shadow {
+            box-shadow: 0px 4px 20px rgba(93, 87, 79, 0.08);
+        }
+        .kid-card-border {
+            border: 2px solid #eae1d6;
+            transition: all 0.2s ease;
+        }
+        .kid-card-border:active {
+            transform: scale(0.98);
+            border-color: #126d27;
+        }
+        .sticker-badge {
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <link rel="stylesheet" href="../shared.css">
+<style>
+.resource-category-active{background:#126d27!important;color:#fff!important;border-color:#0b4f1a!important;box-shadow:0 4px 0 rgba(11,79,26,.22)!important}
+.resource-category-active *{color:#fff!important}
+.bento-grid{gap:12px!important}
+.bento-grid>.kid-card-border{border-radius:20px!important}
+.bento-grid>.kid-card-border>div:first-child{height:104px!important;padding:8px!important}
+.bento-grid>.kid-card-border>div:nth-child(2){padding:10px!important}
+.bento-grid h3{font-size:15px!important;line-height:20px!important;margin-bottom:4px!important}
+.bento-grid>.kid-card-border>.h-\[116px\]{height:58px!important}
+.bento-grid>.kid-card-border{cursor:pointer!important}
+.bento-grid h3{margin:0!important;padding:2px 0!important}
+.bento-grid>.kid-card-border>div:nth-child(2){padding:10px 12px!important}
+.resource-card .resource-card-image{height:132px!important;padding:6px!important}
+
+/* 资源图片统一为两列无卡框画廊 */
+#resource-grid.bento-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:16px!important;
+  align-items:start;
+}
+.resource-image-link{
+  display:block;
+  width:100%;
+  min-width:0;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  cursor:pointer;
+  text-decoration:none;
+}
+.resource-image{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform-origin:center;
+}
+@media (hover:hover){
+  .resource-image-link:hover .resource-image{animation:resource-wiggle .38s ease-in-out}
+}
+@keyframes resource-wiggle{
+  0%,100%{transform:rotate(0deg) translateY(0)}
+  25%{transform:rotate(-1.5deg) translateY(-2px)}
+  75%{transform:rotate(1.5deg) translateY(-2px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .resource-image-link:hover .resource-image{animation:none}
+}
+</style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Top AppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface shadow-sm px-container-margin py-4 flex justify-between items-center h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border-2 border-white shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A charming, high-quality photograph of a young child smiling brightly, styled in a warm, cinematic light-mode aesthetic with soft creamy backgrounds. The image feels authentic and joyful, capturing the spirit of a playful preschool learning journey with gentle warm lighting and a soft focus on a classroom environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnh5NogdKaHDlMJNoc6dSeziB2dW99LLUEeoXBG1lUPyvz1hSbY4WOpCdPecM5uYcmOFS7ld28QKBmanZt2wQue3n_B205dmQ6TcF0-zl60tdFhb-WXQnHsarob93nEFLVx2axPv1nHLZKhYr3wXIPVfwKi-Pm80yRGDega0GF783UIwUpRXCyRbAHe_dW4Zia_eYha8gsnwaYnk6t22J_lmr3j8ELxpwK_25CDjfFIgDw8yW-CTHffT_Q8CahpKTMobvk1osdJho"/>
+</div>
+<h1 class="font-headline-md-mobile text-headline-md-mobile text-primary">哆咪的小书包</h1>
+</div>
+<div class="bg-secondary-container/30 px-3 py-1 rounded-full border border-secondary/20">
+<span class="text-secondary font-bold text-label-sm">入学倒计时 120天</span>
+</div>
+</header>
+<main class="pt-20 pb-24 px-container-margin min-h-screen">
+<!-- Search & Welcome -->
+<section class="mb-6">
+<div class="relative group">
+<input class="w-full h-12 pl-12 pr-4 rounded-2xl bg-white border-none shadow-[0px_4px_20px_rgba(93,87,79,0.08)] focus:ring-2 focus:ring-secondary/50 placeholder-on-surface-variant/50 transition-all" placeholder="搜索练习资料..." type="text"/>
+<div class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-secondary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</div>
+</div>
+</section>
+<!-- Category Navigation -->
+<nav class="mb-8" aria-label="资料分类">
+<div class="grid grid-cols-4 gap-2">
+<button class="resource-category-active bg-white text-on-surface-variant px-2 py-2.5 rounded-2xl text-sm font-bold shadow-sm border-b-4 border-surface-variant/50 active:translate-y-1 active:border-b-0 transition-all hover:bg-surface-container">拼音</button>
+<button class="bg-white text-on-surface-variant px-2 py-2.5 rounded-2xl text-sm font-bold shadow-sm border-b-4 border-surface-variant/50 active:translate-y-1 active:border-b-0 transition-all hover:bg-surface-container">识字</button>
+<button class="bg-white text-on-surface-variant px-2 py-2.5 rounded-2xl text-sm font-bold shadow-sm border-b-4 border-surface-variant/50 active:translate-y-1 active:border-b-0 transition-all hover:bg-surface-container">数学</button>
+<button class="bg-white text-on-surface-variant px-2 py-2.5 rounded-2xl text-sm font-bold shadow-sm border-b-4 border-surface-variant/50 active:translate-y-1 active:border-b-0 transition-all hover:bg-surface-container">控笔</button>
+<button class="bg-white text-on-surface-variant px-2 py-2.5 rounded-2xl text-sm font-bold shadow-sm border-b-4 border-surface-variant/50 active:translate-y-1 active:border-b-0 transition-all hover:bg-surface-container">专注力</button>
+<button class="bg-white text-on-surface-variant px-2 py-2.5 rounded-2xl text-sm font-bold shadow-sm border-b-4 border-surface-variant/50 active:translate-y-1 active:border-b-0 transition-all hover:bg-surface-container">习惯</button>
+<button class="bg-white text-on-surface-variant px-2 py-2.5 rounded-2xl text-sm font-bold shadow-sm border-b-4 border-surface-variant/50 active:translate-y-1 active:border-b-0 transition-all hover:bg-surface-container">英语卡</button>
+<button type="button" data-app-route="pinyin-path.html" class="bg-[#E8F6FF] text-[#075985] px-2 py-2.5 rounded-2xl text-sm font-bold shadow-sm border-b-4 border-[#BAE6FD] active:translate-y-1 active:border-b-0 transition-all">科普图解</button>
+</div>
+</nav>
+<!-- Materials List -->
+<div id="resource-grid" class="bento-grid" aria-live="polite"></div>
+<div id="resource-empty" class="rounded-3xl bg-white border border-[#eadfce] px-5 py-10 text-center text-[#60727c]" hidden>
+<span class="material-symbols-outlined text-4xl text-[#126d27]">inventory_2</span>
+<strong class="block mt-2 text-[#183247]">资料正在整理中</strong>
+<span class="text-sm">后续可以继续把新图片补充到这里</span>
+</div>
+<!-- Floating Backpack Buddy Character Guide -->
+<div class="draggable-mascot fixed bottom-24 right-4 z-40 touch-none select-none cursor-grab" data-mascot="print-buddy">
+<div class="relative group cursor-pointer" onclick="toggleBubble()">
+<div class="absolute bottom-full right-0 mb-4 bg-white px-4 py-2 rounded-2xl shadow-xl border-2 border-secondary/20 w-40 text-sm font-label-sm scale-0 origin-bottom-right transition-transform" id="speech-bubble">
+                    “选择一个资源，打开后就能保存图片啦！”
+                    <div class="absolute top-full right-6 w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[10px] border-t-white"></div>
+</div>
+<!-- Backpack Buddy Character Representation -->
+<div class="w-16 h-20 bg-[#126d27] rounded-t-3xl rounded-b-2xl relative shadow-lg flex flex-col items-center pt-4 border-2 border-[#0d501d]">
+<!-- Eyes -->
+<div class="flex gap-2">
+<div class="w-3 h-3 bg-white rounded-full relative"><div class="absolute inset-1 bg-black rounded-full"></div></div>
+<div class="w-3 h-3 bg-white rounded-full relative"><div class="absolute inset-1 bg-black rounded-full"></div></div>
+</div>
+<!-- Smile -->
+<div class="w-4 h-2 border-b-2 border-white rounded-full mt-2"></div>
+<!-- Pocket -->
+<div class="absolute bottom-2 w-10 h-6 bg-[#FFD54F] rounded-lg border-2 border-[#e6c147]"></div>
+<!-- Straps -->
+<div class="absolute -left-1 top-6 w-2 h-8 bg-[#83da85] rounded-full rotate-[-15deg]"></div>
+<div class="absolute -right-1 top-6 w-2 h-8 bg-[#83da85] rounded-full rotate-[15deg]"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-low rounded-t-xl shadow-[0px_-2px_10px_rgba(0,0,0,0.05)] h-kid-touch-target flex justify-around items-center px-4 pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm-mobile">首页</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-label-sm text-label-sm-mobile">今日计划</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-sm text-label-sm-mobile">资料</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm-mobile">我的</span>
+</a>
+</nav>
+<script>
+        function toggleBubble() {
+            const bubble = document.getElementById('speech-bubble');
+            bubble.classList.toggle('scale-100');
+            bubble.classList.toggle('scale-0');
+        }
+
+        // Auto-show bubble after 1.5s then hide after 5s
+        setTimeout(() => {
+            const bubble = document.getElementById('speech-bubble');
+            bubble.classList.add('scale-100');
+            bubble.classList.remove('scale-0');
+            setTimeout(() => {
+                bubble.classList.remove('scale-100');
+                bubble.classList.add('scale-0');
+            }, 5000);
+        }, 1500);
+    </script>
+<script src="../shared.js"></script>
+<script src="../resource-library.js?v=20260717-1"></script>
+</body></html>

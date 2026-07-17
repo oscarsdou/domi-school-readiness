@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>哆咪的小书包 - 首页</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#19722b",
+                        "on-primary-fixed-variant": "#474744",
+                        "on-surface": "#1f1b15",
+                        "secondary-container": "#9cf49c",
+                        "surface-variant": "#eae1d6",
+                        "primary-fixed-dim": "#c8c6c3",
+                        "secondary": "#126d27",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#c2e8ff",
+                        "primary-fixed": "#e4e2de",
+                        "secondary-fixed": "#9ff79f",
+                        "on-surface-variant": "#454742",
+                        "on-tertiary-fixed-variant": "#004d67",
+                        "on-error-container": "#93000a",
+                        "background": "#fff8f3",
+                        "primary-container": "#fffdf9",
+                        "on-primary-fixed": "#1b1c1a",
+                        "on-secondary-fixed-variant": "#005318",
+                        "inverse-primary": "#c8c6c3",
+                        "on-secondary-fixed": "#002105",
+                        "surface": "#fff8f3",
+                        "error": "#ba1a1a",
+                        "outline": "#767872",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#eae1d6",
+                        "surface-container-low": "#fcf2e7",
+                        "surface-bright": "#fff8f3",
+                        "on-tertiary-fixed": "#001e2b",
+                        "inverse-surface": "#343029",
+                        "on-background": "#1f1b15",
+                        "outline-variant": "#c6c7c0",
+                        "surface-dim": "#e2d9ce",
+                        "tertiary-fixed-dim": "#75d1ff",
+                        "on-tertiary-container": "#007ea7",
+                        "surface-tint": "#5e5e5c",
+                        "inverse-on-surface": "#f9efe4",
+                        "on-primary-container": "#757572",
+                        "primary": "#5e5e5c",
+                        "tertiary": "#006688",
+                        "secondary-fixed-dim": "#83da85",
+                        "surface-container": "#f6ece2",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-gap-lg": "24px",
+                        "stack-gap-sm": "8px",
+                        "container-margin": "20px",
+                        "stack-gap-md": "16px",
+                        "kid-touch-target": "56px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "label-lg": ["Be Vietnam Pro"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-sm-mobile": ["10px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #fff8f3;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .kid-card {
+            border: 2px solid #E0DCD0;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .kid-card:active {
+            transform: scale(0.96);
+            border-bottom-width: 2px;
+            margin-top: 2px;
+        }
+        .kid-card-elevated {
+            border-bottom-width: 4px;
+        }
+        .backpack-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+<link rel="stylesheet" href="../shared.css">
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin py-4 bg-surface dark:bg-surface-dim shadow-[0px_4px_20px_rgba(93,87,79,0.08)]">
+<div class="flex items-center gap-stack-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-secondary-container flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A cute profile picture of a young child smiling, styled as a soft 3D character illustration with warm studio lighting and a clean pastel background, maintaining a gentle and friendly preschool aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2h0EitLm4XxR1H_3OfNReiCJty0_o9y0fyLF9uq-4M-LTnTrCuT215e4sEtp3GzHghCurJzJ-xdB4TSph1LxU0Dtk1h46KrBz8mi2_RSDn6iAG1mytth26xjMb8HphBgDoCszrqYkyaVPE17bX7UnI5sot4ESvB0-GQGXUgmnMEzMk3t4iByXj03yVp7-7KCQ167PI6nQr2szZmgtap_nHJiwViLJjHXKB-FaibD_GnYv-QCtad7aN_kwJ0pIkC66XzhapXvTBrw"/>
+</div>
+<h1 class="font-headline-md-mobile text-headline-md-mobile text-primary dark:text-primary-fixed-dim">哆咪的小书包</h1>
+</div>
+<div class="bg-secondary/10 px-3 py-1 rounded-full">
+<span class="text-secondary font-label-lg text-label-sm-mobile">入学倒计时 120天</span>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-margin space-y-stack-gap-lg">
+<!-- Slogan Section -->
+<section class="space-y-2">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface leading-tight">不用再到处找资料，<br/>今天照着做就好</h2>
+<p class="text-on-surface-variant font-body-md opacity-80">每天约20分钟，两项家庭任务</p>
+</section>
+<!-- Bento Grid Core Entrances -->
+<section class="grid grid-cols-2 gap-4">
+<!-- Today's Plan - Feature Card -->
+<div class="col-span-2 kid-card kid-card-elevated bg-white rounded-3xl p-6 relative overflow-hidden group cursor-pointer">
+<div class="relative z-10 flex flex-col justify-between h-full">
+<div>
+<span class="bg-secondary-container text-on-secondary-fixed-variant px-3 py-1 rounded-full text-label-sm font-bold mb-3 inline-block">进行中</span>
+<h3 class="font-headline-lg text-secondary mb-1">今日计划</h3>
+<p class="text-on-surface-variant text-sm">口算练习 &amp; 绘本阅读</p>
+</div>
+<div class="mt-6 flex items-center text-secondary font-bold">
+<span>立即开始</span>
+<span class="material-symbols-outlined ml-1">arrow_forward</span>
+</div>
+</div>
+<!-- Backpack Buddy Placement -->
+<div class="absolute -right-2 -bottom-4 w-32 h-32 backpack-float pointer-events-none">
+<img alt="Backpack Buddy" class="draggable-mascot w-full h-full object-contain touch-none select-none cursor-grab" draggable="false" src="../assets/backpack-character-v2.png"/>
+</div>
+</div>
+<!-- Learn What Card -->
+<div class="kid-card kid-card-elevated bg-tertiary-container rounded-3xl p-5 flex flex-col justify-between cursor-pointer">
+<div class="bg-white/50 w-10 h-10 rounded-2xl flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-tertiary">menu_book</span>
+</div>
+<div>
+<h3 class="font-headline-md text-on-surface">学什么</h3>
+<p class="text-on-surface-variant text-xs mt-1">六大能力体系</p>
+</div>
+</div>
+<!-- Printables Card -->
+<div class="kid-card kid-card-elevated bg-secondary-fixed/30 rounded-3xl p-5 flex flex-col justify-between cursor-pointer">
+<div class="bg-white/50 w-10 h-10 rounded-2xl flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-secondary">print</span>
+</div>
+<div>
+<h3 class="font-headline-md text-on-surface">打印资料</h3>
+<p class="text-on-surface-variant text-xs mt-1">同步练习卷</p>
+</div>
+</div>
+</section>
+<!-- Parent Guide Start -->
+<section class="space-y-4" aria-labelledby="parent-first-title">
+<div>
+<p class="text-secondary text-xs font-bold tracking-wider mb-1">家长先看 · 先把焦虑放下来</p>
+<h2 id="parent-first-title" class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface leading-tight">幼小衔接不是提前学完一年级</h2>
+<p class="text-on-surface-variant text-sm mt-2 leading-relaxed">更稳妥的目标，是让孩子具备基础学习习惯、听指令能力、自理能力、阅读表达和数学数感。学科内容只做够用的准备。</p>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<article class="bg-white rounded-2xl p-4 kid-card border border-surface-variant/60"><span class="inline-flex w-7 h-7 rounded-full bg-secondary-container items-center justify-center text-secondary font-bold">1</span><h3 class="font-label-lg mt-2">学会坐下来</h3><p class="text-xs text-on-surface-variant mt-1 leading-relaxed">稳定完成15—20分钟任务，听懂2—3步指令。</p></article>
+<article class="bg-white rounded-2xl p-4 kid-card border border-surface-variant/60"><span class="inline-flex w-7 h-7 rounded-full bg-tertiary-container items-center justify-center text-tertiary font-bold">2</span><h3 class="font-label-lg mt-2">学会说清楚</h3><p class="text-xs text-on-surface-variant mt-1 leading-relaxed">复述短故事3—5句，说清人物、地点和事情。</p></article>
+<article class="bg-white rounded-2xl p-4 kid-card border border-surface-variant/60"><span class="inline-flex w-7 h-7 rounded-full bg-primary-container items-center justify-center text-primary font-bold">3</span><h3 class="font-label-lg mt-2">学会想数量</h3><p class="text-xs text-on-surface-variant mt-1 leading-relaxed">先稳定10以内分合，理解10和几个一。</p></article>
+<article class="bg-white rounded-2xl p-4 kid-card border border-surface-variant/60"><span class="inline-flex w-7 h-7 rounded-full bg-[#FFE4EC] items-center justify-center text-[#9C405C] font-bold">4</span><h3 class="font-label-lg mt-2">照顾好自己</h3><p class="text-xs text-on-surface-variant mt-1 leading-relaxed">整理书包、文具和水杯，遇到不会能求助。</p></article>
+</div>
+</section>
+
+<section class="bg-white rounded-3xl p-5 kid-card border border-surface-variant/60 space-y-4" aria-labelledby="version-title">
+<div><p class="text-secondary text-xs font-bold tracking-wider">按家庭状态选择</p><h2 id="version-title" class="font-headline-md mt-1">今天按哪个强度做？</h2><p class="text-xs text-on-surface-variant mt-1">孩子累、家长忙就少做一点，不用补任务。</p></div>
+<div class="grid grid-cols-3 gap-2" role="group" aria-label="陪学强度">
+<button type="button" data-parent-version="light" class="parent-version rounded-xl py-3 bg-secondary text-white font-bold text-sm">轻量版</button>
+<button type="button" data-parent-version="standard" class="parent-version rounded-xl py-3 bg-surface-container text-on-surface font-bold text-sm">标准版</button>
+<button type="button" data-parent-version="boost" class="parent-version rounded-xl py-3 bg-surface-container text-on-surface font-bold text-sm">加强版</button>
+</div>
+<div id="parent-version-copy" class="bg-secondary-container/40 rounded-2xl p-4 text-sm text-on-surface leading-relaxed"><strong>轻量版 · 约15分钟：</strong>亲子阅读10分钟，再完成1项生活整理。</div>
+<button type="button" data-app-route="today.html" class="w-full rounded-2xl py-3 bg-secondary text-white font-bold">按这个强度生成今日计划</button>
+</section>
+
+<section class="space-y-4" aria-labelledby="year-title">
+<div class="flex items-end justify-between gap-3"><div><p class="text-secondary text-xs font-bold tracking-wider">先判断，再决定要不要提前学</p><h2 id="year-title" class="font-headline-lg-mobile text-headline-lg-mobile mt-1">这一年需要准备什么</h2></div><button type="button" data-app-route="#home-roadmap-timeline" class="shrink-0 text-secondary font-bold text-sm">查看时间轴 ↓</button></div>
+<div class="grid grid-cols-2 gap-3">
+<article class="bg-[#E9F5FF] rounded-2xl p-4"><span class="text-2xl">📖</span><h3 class="font-label-lg mt-2">阅读与表达</h3><p class="text-xs text-on-surface-variant mt-1">亲子阅读、看图讲述、复述故事。</p></article>
+<article class="bg-[#FFF3C9] rounded-2xl p-4"><span class="text-2xl">🔢</span><h3 class="font-label-lg mt-2">数学与思维</h3><p class="text-xs text-on-surface-variant mt-1">10以内数感、比较、分合和生活加减。</p></article>
+<article class="bg-[#F3EAFD] rounded-2xl p-4"><span class="text-2xl">🔊</span><h3 class="font-label-lg mt-2">拼音语感</h3><p class="text-xs text-on-surface-variant mt-1">先听准、读准，再少量认形。</p></article>
+<article class="bg-[#FFEAF0] rounded-2xl p-4"><span class="text-2xl">✍️</span><h3 class="font-label-lg mt-2">控笔与书写</h3><p class="text-xs text-on-surface-variant mt-1">宽线轨迹、坐姿、姓名和数字0—10。</p></article>
+<article class="bg-[#E9F7EF] rounded-2xl p-4"><span class="text-2xl">🎒</span><h3 class="font-label-lg mt-2">生活与规则</h3><p class="text-xs text-on-surface-variant mt-1">听两步指令、整理物品、独立进餐。</p></article>
+<article class="bg-white rounded-2xl p-4 border border-surface-variant"><span class="font-bold text-primary">ABC</span><h3 class="font-label-lg mt-2">英语启蒙</h3><p class="text-xs text-on-surface-variant mt-1">儿歌和兴趣接触即可，作为拓展选做。</p></article>
+</div>
+<!-- Home Timeline Start -->
+<div id="home-roadmap-timeline" class="mt-5 bg-white rounded-3xl p-5 kid-card border border-surface-variant/60 scroll-mt-24">
+<div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-secondary">timeline</span><h3 class="font-headline-md">从现在到入学，分四段慢慢准备</h3></div>
+<div class="relative pl-6 space-y-5 before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[2px] before:bg-secondary-container">
+<article class="relative"><span class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-secondary border-4 border-secondary-container"></span><p class="text-xs font-bold text-secondary">现在 · 中班暑假</p><p class="text-sm text-on-surface-variant mt-1">固定20分钟亲子时间；开始阅读复述、0—10数感、宽线控笔和生活整理。</p></article>
+<article class="relative"><span class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-white border-4 border-secondary-container"></span><p class="text-xs font-bold">9—12月 · 大班上学期</p><p class="text-sm text-on-surface-variant mt-1">稳定姓名与数字书写；练两步指令、10以内分合、看图说三句话。</p></article>
+<article class="relative"><span class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-white border-4 border-secondary-container"></span><p class="text-xs font-bold">1—4月 · 大班下学期</p><p class="text-sm text-on-surface-variant mt-1">接触拼音声音与字形；用生活情境练加减，逐步独立完成小任务。</p></article>
+<article class="relative"><span class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-white border-4 border-secondary-container"></span><p class="text-xs font-bold">5—8月 · 入学准备期</p><p class="text-sm text-on-surface-variant mt-1">练整理书包、保管物品和小学作息；查漏补缺，不集中刷题。</p></article>
+</div>
+<p class="mt-4 p-3 rounded-2xl bg-primary-container/50 text-sm text-on-surface-variant"><strong class="text-on-surface">通俗结论：</strong>资料可以准备完整，但不等于孩子现在必须全部学完。</p>
+</div>
+<!-- Home Timeline End -->
+</section>
+
+<section class="bg-secondary-container rounded-3xl p-5 kid-card border border-secondary/20" aria-labelledby="execution-plan-title">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 shrink-0 rounded-2xl bg-white/70 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-3xl">table_view</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-secondary text-xs font-bold tracking-wider">家长执行工具</p>
+<h2 id="execution-plan-title" class="font-headline-md mt-1 leading-snug">幼小衔接三版本执行计划</h2>
+<p class="text-sm text-on-surface-variant mt-2 leading-relaxed">家长焦虑答疑版：包含轻量、标准、加强三种执行强度，以及路线图、任务卡和常见问题判断标准。</p>
+</div>
+</div>
+<a class="mt-5 w-full rounded-2xl py-3 bg-secondary text-white font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform" href="../downloads/幼小衔接三版本执行计划_家长焦虑答疑版.xlsx" download>
+<span class="material-symbols-outlined">download</span><span>下载执行计划表</span>
+</a>
+</section>
+
+<section class="bg-white rounded-3xl p-5 kid-card border border-surface-variant/60 space-y-4" aria-labelledby="checklist-title">
+<div><p class="text-secondary text-xs font-bold tracking-wider">入学清单</p><h2 id="checklist-title" class="font-headline-md mt-1">把准备拆成能勾选的小事</h2></div>
+<label class="flex items-center gap-3 p-3 bg-surface-container-low rounded-2xl"><input type="checkbox" data-home-check="bag" class="rounded text-secondary"/><span class="text-sm">能自己整理书包、文具和水杯</span></label>
+<label class="flex items-center gap-3 p-3 bg-surface-container-low rounded-2xl"><input type="checkbox" data-home-check="instruction" class="rounded text-secondary"/><span class="text-sm">能听懂并完成两步指令</span></label>
+<label class="flex items-center gap-3 p-3 bg-surface-container-low rounded-2xl"><input type="checkbox" data-home-check="help" class="rounded text-secondary"/><span class="text-sm">遇到不会，能向老师表达求助</span></label>
+<label class="flex items-center gap-3 p-3 bg-surface-container-low rounded-2xl"><input type="checkbox" data-home-check="routine" class="rounded text-secondary"/><span class="text-sm">能逐步适应早睡早起和固定任务时间</span></label>
+</section>
+
+<section class="space-y-3" aria-labelledby="faq-title">
+<div><p class="text-secondary text-xs font-bold tracking-wider">家长焦虑答疑</p><h2 id="faq-title" class="font-headline-md mt-1">先有判断标准，再决定投入</h2></div>
+<details open class="bg-white rounded-2xl p-4 kid-card border border-surface-variant/60"><summary class="font-bold cursor-pointer">到底要不要报幼小衔接班？</summary><p class="text-sm text-on-surface-variant mt-3 leading-relaxed">家长能稳定陪、孩子有基本数感和阅读习惯，可以先家庭执行。长期没时间或孩子缺少集体课堂经验，再考虑重习惯和适应的课程。</p></details>
+<details class="bg-white rounded-2xl p-4 kid-card border border-surface-variant/60"><summary class="font-bold cursor-pointer">拼音和识字要学到什么程度？</summary><p class="text-sm text-on-surface-variant mt-3 leading-relaxed">可以做听音、儿歌、生活识字和表达，不把拼读、默写和识字量当硬性验收。</p></details>
+<details class="bg-white rounded-2xl p-4 kid-card border border-surface-variant/60"><summary class="font-bold cursor-pointer">为什么不建议提前大量刷题？</summary><p class="text-sm text-on-surface-variant mt-3 leading-relaxed">进入小学后更影响适应的是阅读理解、表达、专注、自主整理和解决问题能力，而不只是提前学了多少。</p></details>
+<a class="block text-center text-secondary font-bold text-sm py-2" href="https://www.moe.gov.cn/srcsite/A06/s3327/202104/t20210408_525137.html" target="_blank" rel="noopener noreferrer">查看教育部官方指导要点 ↗</a>
+</section>
+<!-- Parent Guide End -->
+<!-- Advice Section with Backpack Buddy -->
+<section class="relative bg-primary-container p-5 rounded-3xl border-2 border-secondary/20 border-dashed">
+<div class="flex items-start gap-3">
+<div class="flex-shrink-0 w-10 h-10 mt-1">
+<img alt="Buddy" class="draggable-mascot w-full h-full object-contain touch-none select-none cursor-grab" draggable="false" src="../assets/backpack-character-v2.png"/>
+</div>
+<div>
+<h5 class="font-label-lg text-secondary">今日成长锦囊</h5>
+<p class="text-sm text-on-surface-variant mt-1 leading-relaxed">入学前最重要的不是识字量，而是规律的作息和自我表达能力。今天带豆豆练习如何清晰地向老师介绍自己吧！</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-surface-container-low dark:bg-surface-container-lowest rounded-t-xl shadow-[0px_-2px_10px_rgba(0,0,0,0.05)] h-kid-touch-target">
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed rounded-full px-4 py-1 transition-transform active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm-mobile mt-0.5">首页</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-variant/50 transition-transform active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-label-sm text-label-sm-mobile mt-0.5">今日计划</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-variant/50 transition-transform active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-sm text-label-sm-mobile mt-0.5">资料</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-variant/50 transition-transform active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm-mobile mt-0.5">我的</span>
+</a>
+</nav>
+<!-- Micro-interaction Scripts -->
+<script>
+        document.querySelectorAll('.kid-card').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+
+        // Simple parallax on scroll for Buddy character
+        window.addEventListener('scroll', () => {
+            const buddy = document.querySelector('.backpack-float');
+            const scrolled = window.pageYOffset;
+            if (buddy) {
+                buddy.style.transform = `translateY(${scrolled * 0.05}px)`;
+            }
+        });
+    </script>
+<script src="../shared.js"></script>
+</body></html>

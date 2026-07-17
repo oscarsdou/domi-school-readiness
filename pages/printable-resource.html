@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>可打印图片 - 哆咪的小书包</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<style>
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#fff9f1;color:#183247;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.resource-main{min-height:0;padding:12px 16px 10px;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:10px}
+.resource-preview{min-height:0;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #eadfce;border-radius:20px;padding:8px;overflow:hidden}
+#resource-image{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;background:#fff}
+.resource-help{margin:0;text-align:center;font-size:13px;color:#60727c}
+.resource-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.resource-action{height:48px;border:0;border-radius:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;cursor:pointer}
+.resource-save{background:#126d27;color:#fff;box-shadow:0 5px 12px rgba(18,109,39,.18)}
+.resource-print{background:#e4f7e8;color:#08783c;border:1px solid #b9dfc1}
+.resource-bottom-nav{position:static!important;height:auto;min-height:62px}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff;display:block}
+  header,.resource-help,.resource-actions,.resource-bottom-nav{display:none!important}
+  .resource-main{display:block;padding:0}
+  .resource-preview{display:block;border:0;border-radius:0;padding:0;overflow:visible}
+  #resource-image{width:100%;height:auto;max-width:none;max-height:none;object-fit:contain}
+}
+</style>
+</head><body>
+<header class="sticky top-0 z-40 bg-[#fff9f1]/95 backdrop-blur px-4 py-3 border-b border-[#eadfce] grid grid-cols-[44px_1fr_44px] items-center">
+<button type="button" aria-label="返回资料下载" class="w-11 h-11 rounded-full flex items-center justify-center hover:bg-[#f3efe7] active:scale-95" onclick="location.href='print-library.html'"><span class="material-symbols-outlined">arrow_back</span></button>
+<h1 id="resource-title" class="text-center text-lg font-black">可打印图片</h1><span></span>
+</header>
+<main class="resource-main">
+<section class="resource-preview">
+<img id="resource-image" alt="可保存打印的学习资料" class="resource-image">
+</section>
+<p class="resource-help">保存图片后，可按A4纸比例直接打印</p>
+<div class="resource-actions"><a id="resource-save" class="resource-action resource-save" download><span class="material-symbols-outlined">download</span>保存图片</a><button type="button" class="resource-action resource-print" onclick="window.print()"><span class="material-symbols-outlined">print</span>打印</button></div>
+</main>
+<nav class="resource-bottom-nav z-40 bg-[#fff9f1] border-t border-[#eadfce] px-4 pt-2 pb-[max(10px,env(safe-area-inset-bottom))] flex justify-around">
+<button class="flex flex-col items-center text-[#526066] px-4 py-1"><span class="material-symbols-outlined">home</span><span class="text-xs">首页</span></button>
+<button class="flex flex-col items-center text-[#526066] px-4 py-1"><span class="material-symbols-outlined">event_note</span><span class="text-xs">今日计划</span></button>
+<button class="flex flex-col items-center bg-[#daf4df] text-[#08783c] rounded-full px-5 py-1"><span class="material-symbols-outlined">description</span><span class="text-xs">资料</span></button>
+<button class="flex flex-col items-center text-[#526066] px-4 py-1"><span class="material-symbols-outlined">person</span><span class="text-xs">我的</span></button>
+</nav>
+<script>
+const params=new URLSearchParams(location.search);const title=params.get('title')||'可打印图片';const image=params.get('image')||'';
+document.getElementById('resource-title').textContent=title;document.getElementById('resource-image').src=image;const save=document.getElementById('resource-save');save.href=image;save.download=title+'.png';
+</script>
+<script src="../shared.js"></script>
+</body></html>

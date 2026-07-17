@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>在线学习闯关 - 哆咪的小书包</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#19722b",
+                        "on-primary-fixed-variant": "#474744",
+                        "on-surface": "#1f1b15",
+                        "secondary-container": "#9cf49c",
+                        "surface-variant": "#eae1d6",
+                        "primary-fixed-dim": "#c8c6c3",
+                        "secondary": "#126d27",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#c2e8ff",
+                        "primary-fixed": "#e4e2de",
+                        "secondary-fixed": "#9ff79f",
+                        "on-surface-variant": "#454742",
+                        "on-tertiary-fixed-variant": "#004d67",
+                        "on-error-container": "#93000a",
+                        "background": "#fff8f3",
+                        "primary-container": "#fffdf9",
+                        "on-primary-fixed": "#1b1c1a",
+                        "on-secondary-fixed-variant": "#005318",
+                        "inverse-primary": "#c8c6c3",
+                        "on-secondary-fixed": "#002105",
+                        "surface": "#fff8f3",
+                        "error": "#ba1a1a",
+                        "outline": "#767872",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#eae1d6",
+                        "surface-container-low": "#fcf2e7",
+                        "surface-bright": "#fff8f3",
+                        "on-tertiary-fixed": "#001e2b",
+                        "inverse-surface": "#343029",
+                        "on-background": "#1f1b15",
+                        "outline-variant": "#c6c7c0",
+                        "surface-dim": "#e2d9ce",
+                        "tertiary-fixed-dim": "#75d1ff",
+                        "on-tertiary-container": "#007ea7",
+                        "surface-tint": "#5e5e5c",
+                        "inverse-on-surface": "#f9efe4",
+                        "on-primary-container": "#757572",
+                        "primary": "#5e5e5c",
+                        "tertiary": "#006688",
+                        "secondary-fixed-dim": "#83da85",
+                        "surface-container": "#f6ece2",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-gap-lg": "24px",
+                        "stack-gap-sm": "8px",
+                        "container-margin": "20px",
+                        "stack-gap-md": "16px",
+                        "kid-touch-target": "56px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "label-lg": ["Be Vietnam Pro"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-sm-mobile": ["10px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes pulse-highlight {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(18, 109, 39, 0.4); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(18, 109, 39, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(18, 109, 39, 0); }
+        }
+        .backpack-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        .current-node-pulse {
+            animation: pulse-highlight 2s infinite;
+        }
+        .path-svg {
+            filter: drop-shadow(0px 4px 0px rgba(0,0,0,0.05));
+        }
+        .map-bg {
+            background-color: #fff8f3;
+            background-image: radial-gradient(#eae1d6 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .kid-card-3d {
+            box-shadow: 0 6px 0px 0px #dcd0bc;
+            transition: all 0.1s ease;
+        }
+        .kid-card-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0px 0px #dcd0bc;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<link rel="stylesheet" href="../shared.css">
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary-container">
+<!-- Top HUD (Heads-Up Display) -->
+<header class="fixed top-0 left-0 right-0 z-50 px-container-margin py-4 flex justify-between items-center bg-surface/80 backdrop-blur-md">
+<div class="flex items-center gap-3">
+<div class="bg-white rounded-full px-3 py-1 flex items-center gap-2 shadow-sm border border-outline-variant/30">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-headline-md-mobile text-headline-md-mobile text-on-surface">5/5</span>
+</div>
+<div class="bg-white rounded-full px-3 py-1 flex items-center gap-2 shadow-sm border border-outline-variant/30">
+<span class="material-symbols-outlined text-[#FFD54F]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-headline-md-mobile text-headline-md-mobile text-on-surface">128</span>
+</div>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2 text-center">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">在线学习闯关 · 拼音第一单元</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border-2 border-white overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A profile picture of a young child smiling, rendered in a soft, clean 3D clay style with warm lighting and a pastel-toned background, matching the playful education app aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGSmsNKTpWrQyKwweGM3ubwQGhXd95WkWyijGrmbeejxGzfKXat1aaNwa4yYhPBnO5E3j6m6FRDKWO714Eq_VqTTz1oylP_IRg34qY5KLH1WMxQaGOn-xU2CUDovspT4akgEa1oVyWsHJZqNV7zcO5wKu5zvvrzw5jkPMj0_bvVnL4jtQrMVdnGpxseFaGMvHbXuoEeJPPMK5ada4b76Ane18Yg-Or7V0mCoFro-uCS-VZYIAne4TYGzhugD36VMYZUFQnjSi8yvI"/>
+</div>
+</header>
+<!-- Main Learning Path Canvas -->
+<main class="relative min-h-[1200px] pt-24 pb-32 map-bg overflow-x-hidden">
+<!-- Background Decorative Elements -->
+<div class="absolute top-40 left-10 opacity-40">
+<span class="material-symbols-outlined text-secondary text-6xl">park</span>
+</div>
+<div class="absolute top-96 right-8 opacity-40">
+<span class="material-symbols-outlined text-secondary text-5xl">nature_people</span>
+</div>
+<div class="absolute bottom-80 left-12 opacity-40">
+<span class="material-symbols-outlined text-tertiary text-6xl">cloud</span>
+</div>
+<!-- SVG Path Line -->
+<svg class="absolute top-0 left-0 w-full h-full pointer-events-none path-svg" fill="none" preserveaspectratio="none" viewbox="0 0 390 1200">
+<path d="M195 100 C 300 250, 50 350, 195 500 C 350 650, 100 850, 195 1000" stroke="#E0DCD0" stroke-linecap="round" stroke-width="24"></path>
+<path d="M195 100 C 300 250, 50 350, 195 500 C 350 650, 100 850, 195 1000" stroke="white" stroke-dasharray="1 30" stroke-linecap="round" stroke-width="16"></path>
+</svg>
+<!-- Path Nodes (Stages) -->
+<div class="relative flex flex-col items-center gap-40 pt-10">
+<!-- Node 1: Completed -->
+<div class="relative w-full flex justify-center">
+<div class="group cursor-pointer">
+<div class="w-20 h-20 bg-secondary-container border-4 border-on-secondary-container rounded-full flex items-center justify-center kid-card-3d">
+<span class="material-symbols-outlined text-on-secondary-container text-4xl font-bold">check</span>
+</div>
+<div class="absolute -bottom-10 left-1/2 -translate-x-1/2 bg-white px-4 py-1 rounded-full shadow-sm border border-outline-variant/30 whitespace-nowrap">
+<span class="font-label-lg text-secondary">单韵母 a o e</span>
+</div>
+</div>
+</div>
+<!-- Node 2: Completed -->
+<div class="relative w-full flex justify-center translate-x-24">
+<div class="group cursor-pointer">
+<div class="w-20 h-20 bg-secondary-container border-4 border-on-secondary-container rounded-full flex items-center justify-center kid-card-3d">
+<span class="material-symbols-outlined text-on-secondary-container text-4xl font-bold">check</span>
+</div>
+<div class="absolute -bottom-10 left-1/2 -translate-x-1/2 bg-white px-4 py-1 rounded-full shadow-sm border border-outline-variant/30 whitespace-nowrap">
+<span class="font-label-lg text-secondary">单韵母 i u ü</span>
+</div>
+</div>
+</div>
+<!-- Node 3: Current (Active) -->
+<div class="relative w-full flex justify-center -translate-x-16">
+<div class="relative">
+<!-- Backpack Buddy on Current Node -->
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-24 h-24 backpack-float z-10 pointer-events-none">
+<img alt="Backpack Buddy" class="draggable-mascot w-full h-full object-contain filter drop-shadow-lg touch-none select-none cursor-grab" draggable="false" src="../assets/backpack-character-v2.png"/>
+<div class="absolute -top-12 left-12 bg-white px-3 py-1 rounded-2xl rounded-bl-none border-2 border-secondary shadow-lg whitespace-nowrap">
+<span class="font-headline-md-mobile text-secondary">开始挑战吧!</span>
+</div>
+</div>
+<div class="w-24 h-24 bg-white border-4 border-secondary rounded-full flex items-center justify-center current-node-pulse kid-card-3d z-0">
+<span class="font-headline-xl text-secondary">i</span>
+</div>
+<div class="absolute -bottom-10 left-1/2 -translate-x-1/2 bg-secondary px-6 py-2 rounded-full shadow-lg whitespace-nowrap">
+<span class="font-label-lg text-white">闯关中：声调魔法</span>
+</div>
+</div>
+</div>
+<!-- Node 4: Locked -->
+<div class="relative w-full flex justify-center translate-x-12">
+<div class="group opacity-70">
+<div class="w-20 h-20 bg-surface-dim border-4 border-outline rounded-full flex items-center justify-center kid-card-3d">
+<span class="material-symbols-outlined text-on-surface-variant text-4xl">lock</span>
+</div>
+<div class="absolute -bottom-10 left-1/2 -translate-x-1/2 bg-surface-container-highest px-4 py-1 rounded-full shadow-none border border-outline-variant/30 whitespace-nowrap">
+<span class="font-label-lg text-on-surface-variant">拼音宝宝大派对</span>
+</div>
+</div>
+</div>
+<!-- Node 5: Final Treasure (Goal) -->
+<div class="relative w-full flex justify-center">
+<div class="group opacity-50 grayscale">
+<div class="w-28 h-28 bg-tertiary-container border-4 border-tertiary rounded-[2rem] flex flex-col items-center justify-center kid-card-3d overflow-hidden">
+<span class="material-symbols-outlined text-tertiary text-5xl">redeem</span>
+<span class="font-label-sm text-tertiary">终点奖励</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-kid-touch-target bg-surface-container-low rounded-t-xl shadow-[0px_-2px_10px_rgba(0,0,0,0.05)]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/50 transition-colors">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm-mobile">首页</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-6 py-1">
+<span class="material-symbols-outlined" data-icon="event_note" style="font-variation-settings: 'FILL' 1;">event_note</span>
+<span class="font-label-sm text-label-sm-mobile font-bold">今日计划</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/50 transition-colors">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-sm text-label-sm-mobile">资料</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/50 transition-colors">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm-mobile">我的</span>
+</button>
+</nav>
+<!-- Floating Action: Quick Help -->
+<button class="fixed right-6 bottom-24 w-16 h-16 bg-white border-2 border-secondary rounded-full shadow-lg flex items-center justify-center kid-card-3d active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined text-secondary text-4xl">lightbulb</span>
+</button>
+<script>
+        // Simple micro-interaction for nodes
+        document.querySelectorAll('.kid-card-3d').forEach(node => {
+            node.addEventListener('touchstart', () => {
+                node.style.transform = 'translateY(4px)';
+                node.style.boxShadow = '0 2px 0px 0px #dcd0bc';
+            });
+            node.addEventListener('touchend', () => {
+                node.style.transform = 'translateY(0px)';
+                node.style.boxShadow = '0 6px 0px 0px #dcd0bc';
+            });
+        });
+
+        // Parallax effect for decorative elements
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const elements = document.querySelectorAll('.opacity-40');
+            elements.forEach((el, index) => {
+                const speed = 0.2 + (index * 0.1);
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+    </script>
+<script src="../shared.js"></script>
+</body></html>

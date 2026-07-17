@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>场景识字卡 - 哆咪的小书包</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<style>body{background:#fff9f1;color:#183247}.safe-bottom{padding-bottom:max(92px,calc(76px + env(safe-area-inset-bottom)))}</style>
+</head><body>
+<header class="sticky top-0 z-40 bg-[#fff9f1]/95 backdrop-blur px-4 py-3 border-b border-[#eadfce] grid grid-cols-[44px_1fr_52px] items-center gap-2">
+<button type="button" aria-label="返回资料下载" class="w-11 h-11 rounded-full flex items-center justify-center hover:bg-[#f3efe7] active:scale-95" onclick="location.href='print-library.html'"><span class="material-symbols-outlined">arrow_back</span></button>
+<div class="text-center"><p class="text-xs font-bold text-[#08783c]">生活中自然识字</p><h1 class="text-xl font-black mt-1">场景识字卡</h1></div>
+<span class="px-2 py-1 rounded-full bg-[#daf4df] text-[#08783c] text-xs font-bold text-center">1张</span>
+</header>
+<main class="px-4 pt-5 safe-bottom">
+<section class="rounded-3xl bg-[#e8f6ff] p-5 mb-5">
+<h2 class="font-bold text-lg">看场景，认生活里的字</h2>
+<p class="text-sm text-[#60727c] mt-2 leading-relaxed">点击场景卡进入点读。先让孩子观察画面，再点击熟悉的人物和物品名称听发音。</p>
+</section>
+<section class="grid grid-cols-2 gap-4" aria-label="场景识字卡列表">
+<button id="classroom-card" class="bg-white rounded-3xl overflow-hidden text-left shadow-sm border border-[#eadfce] active:scale-[.98] transition-transform" aria-label="打开教室场景识字卡">
+<div class="aspect-square bg-[#f3efe7] overflow-hidden"><img src="../science/science-15.jpg" alt="教室场景识字卡" class="w-full h-full object-cover"></div>
+<div class="p-3"><h2 class="font-bold">教室场景</h2><p class="text-xs text-[#67777f] mt-1">12个词 · 点击点读</p><span class="inline-flex mt-3 px-3 py-1 rounded-full bg-[#daf4df] text-[#08783c] text-xs font-bold">开始点读</span></div>
+</button>
+<div class="rounded-3xl min-h-[250px] border-2 border-dashed border-[#d9d1c6] bg-white/60 flex flex-col items-center justify-center text-center p-4 text-[#66736d]">
+<span class="material-symbols-outlined text-4xl">add_circle</span><h2 class="font-bold mt-3">更多场景卡</h2><p class="text-xs mt-2">后续可增加超市、公园等场景</p>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#fff9f1] border-t border-[#eadfce] px-4 pt-2 pb-[max(10px,env(safe-area-inset-bottom))] flex justify-around">
+<button class="flex flex-col items-center text-[#526066] px-4 py-1"><span class="material-symbols-outlined">home</span><span class="text-xs">首页</span></button>
+<button class="flex flex-col items-center text-[#526066] px-4 py-1"><span class="material-symbols-outlined">event_note</span><span class="text-xs">今日计划</span></button>
+<button class="flex flex-col items-center bg-[#daf4df] text-[#08783c] rounded-full px-5 py-1"><span class="material-symbols-outlined">description</span><span class="text-xs">资料</span></button>
+<button class="flex flex-col items-center text-[#526066] px-4 py-1"><span class="material-symbols-outlined">person</span><span class="text-xs">我的</span></button>
+</nav>
+<div id="reading-modal" class="fixed inset-0 z-[90] hidden bg-black/75 p-4 items-center justify-center" role="dialog" aria-modal="true" aria-label="教室场景识字卡">
+<div class="relative w-full max-w-md">
+<button id="reading-close" class="absolute top-2 right-2 z-20 w-11 h-11 rounded-full bg-white/90 shadow flex items-center justify-center" aria-label="关闭点读卡"><span class="material-symbols-outlined">close</span></button>
+<div class="relative overflow-hidden rounded-3xl">
+<img src="../science/science-15.jpg" alt="教室场景知识卡，点击图片中的汉字标签听发音" class="w-full object-contain bg-white">
+<button data-word="教室" aria-label="朗读 教室" style="left:3%;top:3%;width:18%;height:11%"></button>
+<button data-word="国旗" aria-label="朗读 国旗" style="left:6%;top:15%;width:18%;height:11%"></button>
+<button data-word="操场" aria-label="朗读 操场" style="left:7%;top:27%;width:18%;height:11%"></button>
+<button data-word="窗户" aria-label="朗读 窗户" style="left:8%;top:43%;width:18%;height:11%"></button>
+<button data-word="时钟" aria-label="朗读 时钟" style="left:39%;top:18%;width:18%;height:11%"></button>
+<button data-word="老师" aria-label="朗读 老师" style="left:69%;top:16%;width:18%;height:11%"></button>
+<button data-word="粉笔" aria-label="朗读 粉笔" style="left:42%;top:39%;width:18%;height:11%"></button>
+<button data-word="课本" aria-label="朗读 课本" style="left:30%;top:51%;width:18%;height:11%"></button>
+<button data-word="文具盒" aria-label="朗读 文具盒" style="left:47%;top:50%;width:21%;height:11%"></button>
+<button data-word="讲台" aria-label="朗读 讲台" style="left:65%;top:51%;width:18%;height:11%"></button>
+<button data-word="门" aria-label="朗读 门" style="left:84%;top:36%;width:13%;height:12%"></button>
+<button data-word="学生" aria-label="朗读 学生" style="left:81%;top:50%;width:17%;height:11%"></button>
+</div>
+</div>
+</div>
+<script>
+const modal=document.getElementById('reading-modal');
+document.getElementById('classroom-card').addEventListener('click',()=>{modal.classList.remove('hidden');modal.classList.add('flex')});
+document.getElementById('reading-close').addEventListener('click',()=>{modal.classList.add('hidden');modal.classList.remove('flex')});
+document.querySelectorAll('[data-word]').forEach(button=>{button.className='absolute rounded-lg bg-transparent hover:bg-white/20 focus:bg-white/25 focus:outline-none focus:ring-2 focus:ring-white cursor-pointer';button.addEventListener('click',()=>{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const voice=new SpeechSynthesisUtterance(button.dataset.word);voice.lang='zh-CN';voice.rate=.75;speechSynthesis.speak(voice)})});
+</script>
+<script src="../shared.js"></script>
+</body></html>

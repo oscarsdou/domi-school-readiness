@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>哆咪的小书包 - 今日计划</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#19722b",
+                    "on-primary-fixed-variant": "#474744",
+                    "on-surface": "#1f1b15",
+                    "secondary-container": "#9cf49c",
+                    "surface-variant": "#eae1d6",
+                    "primary-fixed-dim": "#c8c6c3",
+                    "secondary": "#126d27",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#c2e8ff",
+                    "primary-fixed": "#e4e2de",
+                    "secondary-fixed": "#9ff79f",
+                    "on-surface-variant": "#454742",
+                    "on-tertiary-fixed-variant": "#004d67",
+                    "on-error-container": "#93000a",
+                    "background": "#fff8f3",
+                    "primary-container": "#fffdf9",
+                    "on-primary-fixed": "#1b1c1a",
+                    "on-secondary-fixed-variant": "#005318",
+                    "inverse-primary": "#c8c6c3",
+                    "on-secondary-fixed": "#002105",
+                    "surface": "#fff8f3",
+                    "error": "#ba1a1a",
+                    "outline": "#767872",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#eae1d6",
+                    "surface-container-low": "#fcf2e7",
+                    "surface-bright": "#fff8f3",
+                    "on-tertiary-fixed": "#001e2b",
+                    "inverse-surface": "#343029",
+                    "on-background": "#1f1b15",
+                    "outline-variant": "#c6c7c0",
+                    "surface-dim": "#e2d9ce",
+                    "tertiary-fixed-dim": "#75d1ff",
+                    "on-tertiary-container": "#007ea7",
+                    "surface-tint": "#5e5e5c",
+                    "inverse-on-surface": "#f9efe4",
+                    "on-primary-container": "#757572",
+                    "primary": "#5e5e5c",
+                    "tertiary": "#006688",
+                    "secondary-fixed-dim": "#83da85",
+                    "surface-container": "#f6ece2",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-gap-lg": "24px",
+                    "stack-gap-sm": "8px",
+                    "container-margin": "20px",
+                    "stack-gap-md": "16px",
+                    "kid-touch-target": "56px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "label-sm": ["Be Vietnam Pro"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "label-lg": ["Be Vietnam Pro"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-md": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "label-sm-mobile": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-xl": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fff8f3;
+            color: #1f1b15;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .backpack-buddy-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .custom-card-shadow {
+            box-shadow: 0px 4px 20px rgba(93, 87, 79, 0.08);
+        }
+        .kid-card-border {
+            border: 2px solid #eae1d6;
+        }
+        .active-press:active {
+            transform: scale(0.95);
+            transition: transform 0.1s ease;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <link rel="stylesheet" href="../shared.css">
+</head>
+<body class="min-h-screen flex flex-col font-body-md">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface flex justify-between items-center px-container-margin py-4 shadow-[0px_4px_20px_rgba(93,87,79,0.08)]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-secondary-fixed border-2 border-white shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A charming digital illustration of a young child's profile picture, styled in a soft, minimalist aesthetic with pastel warm tones and clean lines, perfect for a friendly educational app environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqlbbUdxB5kTRzh954EhzrUX-4WjcIEcH5abvh6ySRvsTgbZRt4uHdtm49cNg4G99jB8Frj9X1XAjLzXaxk1tSc3FqU9TxVKMFJFi_1C1hURfOQ-xrVxvN48h_iQsJ7-gWhx7zj4Fa7r2wDnT4xcEEv27WNFSzjcEzdKtM6pbHpVOZND56JmMvmj_qT8-BIbojmVoDBU9TH--UdSV728gPrxcY_QLu-XAAkeS8K34yH1V77vFlR0Y625JBIoTrQf821UYz1E1bBA4"/>
+</div>
+<h1 class="font-headline-md text-headline-md-mobile text-primary">哆咪的小书包</h1>
+</div>
+<div class="bg-primary-container px-3 py-1 rounded-full border border-outline-variant">
+<span class="text-on-primary-container font-label-lg text-xs">入学倒计时 120天</span>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow pt-24 pb-32 px-container-margin">
+<!-- Header Section: Date & Overview -->
+<section class="mb-stack-gap-lg">
+<div class="flex justify-between items-end mb-4">
+<div>
+<p class="text-on-surface-variant font-label-lg mb-1">今天 5月24日</p>
+<h2 class="font-headline-xl text-primary">今日计划</h2>
+</div>
+<div class="text-right">
+<span class="text-secondary font-headline-lg">2/3</span>
+<p class="text-on-surface-variant text-xs">已完成任务</p>
+</div>
+</div>
+<!-- Progress Stepping Stones -->
+<div class="flex items-center justify-between px-2 py-4 bg-surface-container-low rounded-3xl relative">
+<div class="absolute h-1 bg-outline-variant left-10 right-10 top-1/2 -translate-y-1/2 z-0"></div>
+<!-- Node 1: Done -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container shadow-sm border-2 border-white">
+<span class="material-symbols-outlined text-lg">check</span>
+</div>
+</div>
+<!-- Node 2: Done -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container shadow-sm border-2 border-white">
+<span class="material-symbols-outlined text-lg">check</span>
+</div>
+<!-- Backpack Buddy on current progress -->
+<div class="absolute -top-12 backpack-buddy-float">
+<img class="draggable-mascot w-10 h-10 touch-none select-none cursor-grab" draggable="false" data-alt="The Backpack Buddy character, a pear-shaped friendly green backpack with large expressive eyes and yellow straps, floating gently. He is smiling and looking encouragingly at the user in a soft, playful skeuomorphic style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGml6CzKBfGYNnqnpkCqvqtD3P6Ga9Gh2ljSqXf6f3Br0Qa0k2HV3qqpag3pjqBGWS7k8n8XC03cvRN5fnYu5r-Y_pOud7pmsFMQVt0rJeWe9CmkxYg-pHEG45eWuIxJRT5rNwqnwkCbaLIGWC_QYNEbD9m-MO5ppGQk9_8qDQiuv5VGnoITE4TGqzv6a8EUrxWcwOnemV6IEPUZiFJjEr1D1YEsmxl5NRDn1ahPn_ZYw3EmO1WJMYRX0-PWihrJzRv4i3edWKFo8"/>
+</div>
+</div>
+<!-- Node 3: Pending -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-outline-variant shadow-sm border-2 border-outline-variant">
+<span class="material-symbols-outlined text-lg">radio_button_unchecked</span>
+</div>
+</div>
+</div>
+<p class="mt-4 text-on-surface-variant text-sm bg-white/50 p-3 rounded-2xl border border-surface-variant italic">
+                “宝贝，我们已经完成了大部分计划啦，再坚持一下下，最后那个拼音小星星就在前面等你哦！”
+            </p>
+</section>
+<!-- Task List -->
+<div class="space-y-stack-gap-md">
+<!-- Task 1: Completed -->
+<div class="bg-white rounded-[24px] p-5 kid-card-border custom-card-shadow relative overflow-hidden active-press opacity-75">
+<div class="flex items-start gap-4">
+<div class="w-14 h-14 rounded-2xl bg-[#E3F2FD] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary text-3xl">auto_stories</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="text-xs font-label-lg text-tertiary bg-tertiary-fixed px-2 py-0.5 rounded-full mb-1 inline-block">阅读与表达</span>
+<span class="text-secondary-container bg-secondary-fixed-dim px-2 py-0.5 rounded-full text-[10px] font-bold">已完成</span>
+</div>
+<h3 class="font-headline-md text-primary mb-1">绘本三问</h3>
+<div class="flex gap-3 text-on-surface-variant text-xs">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span>约10分钟</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">print</span>需要打印</span>
+</div>
+</div>
+</div>
+<div class="absolute top-0 right-0 w-12 h-12">
+<div class="absolute top-2 right-2 bg-secondary text-white rounded-full w-6 h-6 flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+</div>
+</div>
+<!-- Task 2: In Progress -->
+<div class="bg-white rounded-[24px] p-5 border-2 border-secondary custom-card-shadow active-press">
+<div class="flex items-start gap-4">
+<div class="w-14 h-14 rounded-2xl bg-[#FFF3E0] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[#F57C00] text-3xl">calculate</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="text-xs font-label-lg text-[#F57C00] bg-[#FFE0B2] px-2 py-0.5 rounded-full mb-1 inline-block">数学与思维</span>
+<span class="text-secondary font-bold text-xs">进行中</span>
+</div>
+<h3 class="font-headline-md text-primary mb-1">数字配对</h3>
+<div class="flex gap-3 text-on-surface-variant text-xs">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span>约5分钟</span>
+</div>
+</div>
+</div>
+<div class="mt-4 flex gap-2">
+<button class="flex-grow py-3 bg-secondary text-white rounded-2xl font-label-lg active-press shadow-[0px_4px_0px_#005318]">
+                        继续任务
+                    </button>
+</div>
+</div>
+<!-- Task 3: Pending -->
+<div class="bg-white rounded-[24px] p-5 kid-card-border custom-card-shadow active-press">
+<div class="flex items-start gap-4">
+<div class="w-14 h-14 rounded-2xl bg-[#F3E5F5] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[#7B1FA2] text-3xl">record_voice_over</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="text-xs font-label-lg text-[#7B1FA2] bg-[#E1BEE7] px-2 py-0.5 rounded-full mb-1 inline-block">拼音语感</span>
+<span class="text-on-surface-variant text-xs">待开始</span>
+</div>
+<h3 class="font-headline-md text-primary mb-1">听一听 b p m f</h3>
+<!-- Pinyin Challenge Button -->
+<button type="button" data-app-route="roadmap.html" class="mt-3 w-full flex items-center justify-center gap-2 rounded-2xl bg-[#7B1FA2] text-white py-3 font-bold active:scale-95 transition-transform"><span class="material-symbols-outlined">sports_esports</span>开始拼音闯关</button>
+<!-- Pinyin Challenge Button End -->
+<div class="flex gap-3 text-on-surface-variant text-xs">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span>约5分钟</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="mt-stack-gap-lg flex gap-4">
+<button class="flex-1 flex items-center justify-center gap-2 py-4 bg-surface-container-high text-primary rounded-3xl font-label-lg active-press border border-outline-variant">
+<span class="material-symbols-outlined">refresh</span>
+                换一组
+            </button>
+<button class="flex-1 flex items-center justify-center gap-2 py-4 bg-primary-fixed text-on-primary-fixed rounded-3xl font-label-lg active-press border border-outline-variant">
+<span class="material-symbols-outlined">add</span>
+                添加任务
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-low flex justify-around items-center px-4 pb-4 h-20 rounded-t-xl shadow-[0px_-2px_10px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/50 rounded-full transition-all">
+<span class="material-symbols-outlined text-2xl">home</span>
+<span class="font-label-sm text-label-sm-mobile">首页</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active-press">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">event_note</span>
+<span class="font-label-sm text-label-sm-mobile">今日计划</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/50 rounded-full transition-all">
+<span class="material-symbols-outlined text-2xl">description</span>
+<span class="font-label-sm text-label-sm-mobile">资料</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/50 rounded-full transition-all">
+<span class="material-symbols-outlined text-2xl">person</span>
+<span class="font-label-sm text-label-sm-mobile">我的</span>
+</div>
+</nav>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.active-press').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.classList.add('scale-95');
+            });
+            card.addEventListener('touchend', () => {
+                card.classList.remove('scale-95');
+            });
+        });
+
+        // Background atmosphere: gentle floating particles
+        const container = document.body;
+        for (let i = 0; i < 5; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'fixed rounded-full bg-secondary-container/20 pointer-events-none z-0';
+            const size = Math.random() * 100 + 50;
+            dot.style.width = `${size}px`;
+            dot.style.height = `${size}px`;
+            dot.style.left = `${Math.random() * 100}%`;
+            dot.style.top = `${Math.random() * 100}%`;
+            dot.style.filter = 'blur(40px)';
+            container.appendChild(dot);
+            
+            // Subtle movement
+            let x = 0;
+            let y = 0;
+            setInterval(() => {
+                x += Math.sin(Date.now() / 2000) * 0.5;
+                y += Math.cos(Date.now() / 1500) * 0.5;
+                dot.style.transform = `translate(${x}px, ${y}px)`;
+            }, 50);
+        }
+    </script>
+<script src="../shared.js"></script>
+</body></html>
