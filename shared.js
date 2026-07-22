@@ -9,6 +9,39 @@
 
   const clean = (value) => (value || '').replace(/\s+/g, ' ').trim();
   const go = (target) => { location.href = target; };
+  const profileStorageKey = 'domi-child-profile';
+  const defaultProfileAvatar = '../assets/backpack-character-v2.png';
+  const readProfile = () => {
+    try {
+      return JSON.parse(localStorage.getItem(profileStorageKey) || '{}');
+    } catch {
+      return {};
+    }
+  };
+  const syncProfileShell = () => {
+    const profile = readProfile();
+    const nickname = clean(profile.nickname) || '哆咪';
+    const header = document.querySelector('body > header');
+    if (!header) return;
+
+    const title = header.querySelector('h1');
+    if (title && /(小书包|成长书包)/.test(clean(title.textContent))) {
+      title.textContent = `${nickname}的小书包`;
+    }
+
+    const avatar = header.querySelector('img');
+    if (avatar) {
+      avatar.src = profile.avatar || defaultProfileAvatar;
+      avatar.alt = `${nickname}的头像`;
+      avatar.style.objectFit = profile.avatar ? 'cover' : 'contain';
+    }
+  };
+
+  syncProfileShell();
+  window.addEventListener('storage', (event) => {
+    if (event.key === profileStorageKey) syncProfileShell();
+  });
+  window.addEventListener('domi-profile-updated', syncProfileShell);
   const toast = (message) => {
     let node = document.querySelector('.app-toast');
     if (!node) {
@@ -172,10 +205,51 @@
     if (!('speechSynthesis' in window)) return toast('当前浏览器暂不支持语音');
     speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
+    speechSynthesis.resume();
     utterance.lang = lang;
     utterance.rate = 0.75;
     speechSynthesis.speak(utterance);
   };
+  const playPinyinSound = () => {
+    const audio = document.getElementById('pinyin-b-audio');
+    if (!audio) return speak(currentPinyinQuestion.spoken);
+    audio.currentTime = 0;
+    const playback = audio.play();
+    if (playback && typeof playback.catch === 'function') {
+      playback.catch(() => speak(currentPinyinQuestion.spoken));
+    }
+  };
+  const pinyinQuestions = [
+    { answer: 'b', spoken: '波', audio: '../assets/pinyin-b.wav', options: ['b', 'p', 'm', 'f'] },
+    { answer: 'd', spoken: '得', audio: '../assets/pinyin-d.wav', options: ['d', 't', 'n', 'l'] },
+    { answer: 'g', spoken: '哥', audio: '../assets/pinyin-g.wav', options: ['g', 'k', 'h', 'j'] },
+    { answer: 'j', spoken: '鸡', audio: '../assets/pinyin-j.wav', options: ['j', 'q', 'x', 'h'] },
+    { answer: 'zh', spoken: '知', audio: '../assets/pinyin-zh.wav', options: ['zh', 'ch', 'sh', 'r'] },
+    { answer: 'z', spoken: '资', audio: '../assets/pinyin-z.wav', options: ['z', 'c', 's', 'zh'] },
+    { answer: 'y', spoken: '衣', audio: '../assets/pinyin-y.wav', options: ['y', 'w', 'r', 'l'] },
+    { answer: 'a', spoken: '啊', audio: '../assets/pinyin-a.wav', options: ['a', 'o', 'e', 'i'] }
+  ];
+  const quizIndex = (() => {
+    const value = Number.parseInt(new URLSearchParams(location.search).get('q') || '0', 10);
+    return Number.isInteger(value) && value >= 0 ? value % pinyinQuestions.length : 0;
+  })();
+  const currentPinyinQuestion = pinyinQuestions[quizIndex];
+
+  if (page === 'pinyin-quiz.html') {
+    const cards = Array.from(document.querySelectorAll('.pinyin-card'));
+    cards.forEach((card, index) => {
+      const value = currentPinyinQuestion.options[index];
+      card.textContent = value;
+      card.dataset.answer = value;
+      card.setAttribute('onclick', `selectOption(this, '${value}')`);
+    });
+    const audio = document.getElementById('pinyin-b-audio');
+    if (audio) {
+      audio.src = currentPinyinQuestion.audio;
+      audio.load();
+    }
+  }
+
 
   if (page === 'roadmap.html') {
     document.querySelectorAll('.group').forEach((node) => {
@@ -323,12 +397,12 @@
       return go('pinyin-quiz.html');
     }
 
-    if (page === 'pinyin-quiz.html' && (label === 'volume_up 点击听发音' || label.includes('再听一次'))) {
+    if (page === 'pinyin-quiz.html' && (button?.id === 'audio-play' || label === 'volume_up' || label.includes('再听一次'))) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      return speak('波');
+      return playPinyinSound();
     }
-    if (page === 'pinyin-quiz.html' && ['b', 'p', 'm', 'f'].includes(label)) {
+    if (page === 'pinyin-quiz.html' && button?.classList.contains('pinyin-card')) {
       document.querySelectorAll('.app-selected-answer').forEach((node) => node.classList.remove('app-selected-answer'));
       button.classList.add('app-selected-answer');
       button.dataset.answer = label;
@@ -339,7 +413,7 @@
       event.stopImmediatePropagation();
       const selected = document.querySelector('.app-selected-answer')?.dataset.answer || window.selectedValue;
       if (!selected) return toast('先选一个答案哦');
-      return go(`feedback.html?result=${selected === 'b' ? 'success' : 'error'}`);
+      return go(`feedback.html?result=${selected === currentPinyinQuestion.answer ? 'success' : 'error'}&q=${quizIndex}`);
     }
     if (page === 'pinyin-quiz.html' && label === 'close') {
       event.preventDefault();
@@ -350,12 +424,13 @@
     if (page === 'feedback.html' && (label.includes('继续挑战') || label.includes('再试一次'))) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      return go('pinyin-quiz.html');
+      const nextIndex = label.includes('继续挑战') ? (quizIndex + 1) % pinyinQuestions.length : quizIndex;
+      return go(`pinyin-quiz.html?q=${nextIndex}`);
     }
     if (page === 'feedback.html' && label.includes('查看正确答案')) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      return toast('正确答案是 b，读作“波”');
+      return toast(`正确答案是 ${currentPinyinQuestion.answer}，读作“${currentPinyinQuestion.spoken}”`);
     }
 
     if (page === 'worksheet.html') {
@@ -363,7 +438,13 @@
         event.preventDefault(); event.stopImmediatePropagation(); return go('print-library.html');
       }
       if (label === '修改选择') {
-        event.preventDefault(); event.stopImmediatePropagation(); return go('pinyin-path.html');
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (new URLSearchParams(location.search).get('mode') === 'name') {
+          window.dispatchEvent(new CustomEvent('open-name-selector'));
+          return;
+        }
+        return go('pinyin-path.html');
       }
       if (label.includes('保存图片')) {
         event.preventDefault(); event.stopImmediatePropagation(); return toast('演示版：图片已生成，可长按保存');
@@ -390,7 +471,7 @@
     }
     if (page === 'profile.html' && label.includes('隐私说明')) {
       event.preventDefault(); event.stopImmediatePropagation();
-      return alert('演示版仅保存昵称、预计入学月份和本机学习进度，不采集真实姓名、学校、照片或语音。');
+      return alert('演示版仅在当前浏览器保存昵称、预计入学月份、头像和学习进度，不会上传服务器。');
     }
   }, true);
 

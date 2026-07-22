@@ -37,7 +37,7 @@
       { title: '数字点连线 2', image: '../resources/math/connect-dots-02.png' },
       { title: '数字点连线 3', image: '../resources/math/connect-dots-03.png' }
     ],
-    '习惯': [],
+    '生成字帖': [],
     '英语卡': [
       { title: '英文字母卡', image: '../resources/english-alphabet-card.png' },
       { title: '动物园英语点读卡', image: '../science/science-14.jpg', route: 'english-cards.html' }
@@ -46,6 +46,8 @@
 
   const grid = document.getElementById('resource-grid');
   const empty = document.getElementById('resource-empty');
+  const pinyinGeneratorEntry = document.getElementById('pinyin-generator-entry');
+  const nameGeneratorEntry = document.getElementById('name-generator-entry');
   if (!grid || !empty) return;
 
   const categoryButtons = Array.from(document.querySelectorAll('main nav button')).filter((button) => catalog[button.textContent.trim()]);
@@ -71,13 +73,15 @@
 
   const render = (category) => {
     const items = catalog[category] || [];
+    if (pinyinGeneratorEntry) pinyinGeneratorEntry.classList.toggle('hidden', category !== '生成字帖');
+    if (nameGeneratorEntry) nameGeneratorEntry.classList.toggle('hidden', category !== '生成字帖');
     categoryButtons.forEach((button) => {
       const selected = button.textContent.trim() === category;
       button.classList.toggle('resource-category-active', selected);
       button.setAttribute('aria-pressed', String(selected));
     });
     grid.replaceChildren(...items.map((item) => createCard(item, category)));
-    empty.hidden = items.length > 0;
+    empty.hidden = items.length > 0 || category === '生成字帖';
     if (!items.length) empty.querySelector('strong').textContent = `${category}资料正在整理中`;
   };
 

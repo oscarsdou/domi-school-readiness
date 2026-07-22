@@ -225,11 +225,31 @@
 <button class="bg-white text-on-surface-variant px-2 py-2.5 rounded-2xl text-sm font-bold shadow-sm border-b-4 border-surface-variant/50 active:translate-y-1 active:border-b-0 transition-all hover:bg-surface-container">数学</button>
 <button class="bg-white text-on-surface-variant px-2 py-2.5 rounded-2xl text-sm font-bold shadow-sm border-b-4 border-surface-variant/50 active:translate-y-1 active:border-b-0 transition-all hover:bg-surface-container">控笔</button>
 <button class="bg-white text-on-surface-variant px-2 py-2.5 rounded-2xl text-sm font-bold shadow-sm border-b-4 border-surface-variant/50 active:translate-y-1 active:border-b-0 transition-all hover:bg-surface-container">专注力</button>
-<button class="bg-white text-on-surface-variant px-2 py-2.5 rounded-2xl text-sm font-bold shadow-sm border-b-4 border-surface-variant/50 active:translate-y-1 active:border-b-0 transition-all hover:bg-surface-container">习惯</button>
+<button class="bg-white text-on-surface-variant px-2 py-2.5 rounded-2xl text-sm font-bold shadow-sm border-b-4 border-surface-variant/50 active:translate-y-1 active:border-b-0 transition-all hover:bg-surface-container">生成字帖</button>
 <button class="bg-white text-on-surface-variant px-2 py-2.5 rounded-2xl text-sm font-bold shadow-sm border-b-4 border-surface-variant/50 active:translate-y-1 active:border-b-0 transition-all hover:bg-surface-container">英语卡</button>
 <button type="button" data-app-route="pinyin-path.html" class="bg-[#E8F6FF] text-[#075985] px-2 py-2.5 rounded-2xl text-sm font-bold shadow-sm border-b-4 border-[#BAE6FD] active:translate-y-1 active:border-b-0 transition-all">科普图解</button>
 </div>
 </nav>
+<a id="pinyin-generator-entry" href="worksheet.html?template=拼音字帖" class="hidden mb-6 flex items-center gap-3 rounded-3xl bg-[#E8F7EB] border-2 border-[#83DA85] p-4 shadow-sm active:scale-[0.98] transition-transform" aria-label="生成拼音字帖">
+<div class="w-12 h-12 shrink-0 rounded-2xl bg-secondary text-white flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">edit_note</span>
+</div>
+<div class="min-w-0 flex-1">
+<strong class="block text-primary text-base">生成拼音字帖</strong>
+<span class="block mt-1 text-sm text-on-surface-variant">自由选择声母、韵母，生成可保存打印的练习</span>
+</div>
+<span class="material-symbols-outlined text-secondary">arrow_forward</span>
+</a>
+<a id="name-generator-entry" href="worksheet.html?mode=name" class="hidden mb-6 flex items-center gap-3 rounded-3xl bg-[#FFF4DB] border-2 border-[#F2C96D] p-4 shadow-sm active:scale-[0.98] transition-transform" aria-label="生成姓名字帖">
+<div class="w-12 h-12 shrink-0 rounded-2xl bg-[#E69A27] text-white flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">badge</span>
+</div>
+<div class="min-w-0 flex-1">
+<strong class="block text-primary text-base">生成姓名字帖</strong>
+<span class="block mt-1 text-sm text-on-surface-variant">选择姓名用字，生成可描红、保存和打印的字帖</span>
+</div>
+<span class="material-symbols-outlined text-[#A96A12]">arrow_forward</span>
+</a>
 <!-- Materials List -->
 <div id="resource-grid" class="bento-grid" aria-live="polite"></div>
 <div id="resource-empty" class="rounded-3xl bg-white border border-[#eadfce] px-5 py-10 text-center text-[#60727c]" hidden>
@@ -300,5 +320,5 @@
         }, 1500);
     </script>
 <script src="../shared.js"></script>
-<script src="../resource-library.js?v=20260717-1"></script>
+<script src="../resource-library.js?v=20260717-2"></script>
 </body></html>

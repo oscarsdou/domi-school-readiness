@@ -122,6 +122,9 @@
         .profile-name-input:hover,.profile-month-input:hover{background:#eef8f1}
         .profile-name-input:focus,.profile-month-input:focus{outline:2px solid #83da85;outline-offset:2px;background:#fff}
         .profile-save-note{font-size:11px;color:#19722b;margin-top:8px;min-height:16px}
+        .profile-avatar-button{position:relative;display:block;width:40px;height:40px;border-radius:9999px;overflow:hidden;border:2px solid #83da85;background:#eef8f1;cursor:pointer}
+        .profile-avatar-button:focus-within{outline:2px solid #126d27;outline-offset:2px}
+        .profile-avatar-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
     </style>
 <link rel="stylesheet" href="../shared.css">
 </head>
@@ -129,10 +132,11 @@
 <!-- Top App Bar -->
 <header class="bg-surface sticky top-0 z-40 flex justify-between items-center px-container-margin py-4 w-full shadow-[0px_4px_20px_rgba(93,87,79,0.08)]">
 <div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
-<img class="w-full h-full object-cover" data-alt="A soft, watercolor-style profile illustration of a cheerful young child with bright eyes and a gentle smile, set against a warm cream background that matches the app's tactile and minimalist aesthetic. The lighting is bright and natural, evoking a sense of growth and childhood innocence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO12paowzMHbQRiWlx7KWf4Ogub65e0KZVP5Ty3SMwqAchfvnZAhuzLgtm_XSCiWWMdEBQABHWbdFgBvDCJ2FRuVdizQkOlGIk9DJu2wckS4qKw8GyPtxUExkbe5iXlbcTifb0eksZ_6FL2BIj4snE0Uz-_E6zixYMW8xmaVBSVtbXlt56iOyOv_aCAkQ7ICyLJtMgLCJFfUaTcMgWHykHUbdRZmI63jOASavyt6W1ZN9IT8mq6_nld50PmS9l6u0JefdFVIffREA"/>
-</div>
-<h1 class="font-headline-md-mobile text-headline-md-mobile text-primary">我的成长书包</h1>
+<label class="profile-avatar-button" title="点击更换头像" aria-label="上传头像">
+<img id="profile-header-avatar" class="w-full h-full object-contain" alt="哆咪的头像" src="../assets/backpack-character-v2.png"/>
+<input id="profile-avatar-input" class="profile-avatar-input" type="file" accept="image/*">
+</label>
+<h1 class="font-headline-md-mobile text-headline-md-mobile text-primary">哆咪的小书包</h1>
 </div>
 <span class="text-on-primary-container text-label-sm-mobile font-label-sm">入学倒计时 120天</span>
 </header>
@@ -142,7 +146,7 @@
 <div class="flex items-start justify-between">
 <div>
 <label class="profile-field mb-2" aria-label="孩子昵称">
-<input id="child-nickname" class="profile-name-input" type="text" value="小豆豆" maxlength="12" placeholder="输入孩子昵称">
+<input id="child-nickname" class="profile-name-input" type="text" value="哆咪" maxlength="12" placeholder="输入孩子昵称">
 <span class="material-symbols-outlined">edit</span>
 </label>
 <div class="flex flex-wrap gap-2 items-center">
@@ -209,7 +213,7 @@
 <h3 class="font-headline-md-mobile text-headline-md-mobile text-primary">纯净成长环境</h3>
 </div>
 <p class="text-body-md text-on-surface-variant font-body-md leading-relaxed">
-                这里没有烦人的广告和商业诱导。我们专注于<span id="support-child-name">小豆豆</span>的每一个微小进步，用科学与陪伴守护孩子从幼儿园到小学的平稳过渡。
+                这里没有烦人的广告和商业诱导。我们专注于<span id="support-child-name">哆咪</span>的每一个微小进步，用科学与陪伴守护孩子从幼儿园到小学的平稳过渡。
             </p>
 </section>
 </main>
@@ -239,22 +243,32 @@
         const monthInput = document.getElementById('enrollment-month');
         const saveNote = document.getElementById('profile-save-note');
         const supportName = document.getElementById('support-child-name');
+        const avatarInput = document.getElementById('profile-avatar-input');
+        const headerAvatar = document.getElementById('profile-header-avatar');
+        const defaultAvatar = '../assets/backpack-character-v2.png';
+        let currentAvatar = '';
 
         try {
             const savedProfile = JSON.parse(localStorage.getItem(profileStorageKey) || '{}');
             if (savedProfile.nickname) nicknameInput.value = savedProfile.nickname;
             if (savedProfile.enrollmentMonth) monthInput.value = savedProfile.enrollmentMonth;
+            if (savedProfile.avatar) currentAvatar = savedProfile.avatar;
         } catch {}
+        headerAvatar.src = currentAvatar || defaultAvatar;
+        headerAvatar.style.objectFit = currentAvatar ? 'cover' : 'contain';
 
         function saveProfile() {
-            const nickname = nicknameInput.value.trim() || '小朋友';
+            const nickname = nicknameInput.value.trim() || '哆咪';
             nicknameInput.value = nickname;
             supportName.textContent = nickname;
             try {
-                localStorage.setItem(profileStorageKey, JSON.stringify({
+                const profile = {
                     nickname,
-                    enrollmentMonth: monthInput.value
-                }));
+                    enrollmentMonth: monthInput.value,
+                    avatar: currentAvatar
+                };
+                localStorage.setItem(profileStorageKey, JSON.stringify(profile));
+                window.dispatchEvent(new CustomEvent('domi-profile-updated', { detail: profile }));
                 saveNote.textContent = '已自动保存';
             } catch {
                 saveNote.textContent = '本次修改已生效';
@@ -265,6 +279,28 @@
         nicknameInput.addEventListener('change', saveProfile);
         nicknameInput.addEventListener('blur', saveProfile);
         monthInput.addEventListener('change', saveProfile);
+        avatarInput.addEventListener('change', () => {
+            const file = avatarInput.files && avatarInput.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                saveNote.textContent = '请选择图片文件';
+                return;
+            }
+            if (file.size > 2 * 1024 * 1024) {
+                saveNote.textContent = '头像图片请控制在 2MB 以内';
+                avatarInput.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.addEventListener('load', () => {
+                currentAvatar = String(reader.result || '');
+                headerAvatar.src = currentAvatar || defaultAvatar;
+                headerAvatar.style.objectFit = currentAvatar ? 'cover' : 'contain';
+                saveProfile();
+                saveNote.textContent = '头像已保存到当前浏览器';
+            });
+            reader.readAsDataURL(file);
+        });
 
         // Micro-interactions for buttons
         document.querySelectorAll('button').forEach(btn => {

@@ -152,7 +152,7 @@
 <span class="text-secondary font-label-sm-mobile">入学倒计时 120天</span>
 </div>
 </header>
-<main class="flex-1 flex flex-col px-container-margin py-stack-gap-md mb-24">
+<main class="flex-1 flex flex-col px-container-margin py-stack-gap-md mb-6">
 <!-- Selection Area -->
 <section class="mb-stack-gap-lg">
 <div class="flex items-center justify-between mb-stack-gap-sm">
@@ -178,20 +178,6 @@
 </div>
 </div>
 </section>
-<!-- Eye Protection Banner -->
-<div class="bg-on-secondary-container/5 rounded-2xl p-4 mb-stack-gap-lg flex items-start gap-3 border border-secondary/10 relative overflow-hidden">
-<div class="bg-secondary p-2 rounded-xl text-white">
-<span class="material-symbols-outlined text-[20px]">visibility</span>
-</div>
-<div class="flex-1">
-<p class="font-label-lg text-on-secondary-container">已自动优化为护眼打印模式</p>
-<p class="text-label-sm text-outline mt-1 leading-relaxed">系统已将背景色调整为温和的米黄色，并优化了网格对比度，建议使用彩色打印以获得最佳效果。</p>
-</div>
-<!-- Backpack Buddy Tip -->
-<div class="absolute -right-4 -top-4 w-20 h-20 backpack-float opacity-20">
-<img class="w-full h-full object-contain" data-alt="A cute green and yellow rounded backpack character with large friendly eyes and small strap arms, pear-shaped body, in a playful cartoon vector style, floating gently in the air." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX5m_PHPKMVfEySXboGyJ7vNRmW6OFyLhjvyAoYayYY2A8Yvdg4QLVuWUcIAZouIkiFLvzHi85Zh9WLOd9pXuZI7XxbpIsyR3HeDL1pZVSmhwqEj2ljATu1x-JWxZRuGmU66TuDRl7dGZECgAYuhp3wJuV7OfbmibcnDoi2hRX7zwHvcd1YYa9g4PTQf9SZgGZM941ptKybxQtjk-RakMk-02oz0azBl0EG1B4UARBayJizEw_WVSd5k_Q9a9FRbIBd5eygLHalSY"/>
-</div>
-</div>
 <!-- Preview Area -->
 <section class="flex-1 flex flex-col items-center">
 <div class="relative w-full max-w-[320px] mb-6">
@@ -202,7 +188,7 @@
 <!-- Content -->
 <div class="relative z-10 flex flex-col gap-8">
 <div class="flex justify-between items-center border-b border-secondary/20 pb-2">
-<span class="text-[10px] text-outline font-bold">哆咪的小书包 - 拼音练习</span>
+<span aria-hidden="true"></span>
 <span class="text-[10px] text-outline">姓名: ________</span>
 </div>
 <!-- Row 1 -->
@@ -264,29 +250,20 @@
                 双指捏合可放大查看细节
             </p>
 </section>
-</main>
-<!-- Action Area Footer -->
-<nav class="fixed bottom-0 w-full bg-white rounded-t-2xl shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] px-container-margin py-4 z-50">
-<div class="grid grid-cols-3 gap-3">
-<!-- Save as Image -->
-<button class="tactile-button bg-surface-container border-b-surface-variant text-primary rounded-xl flex flex-col items-center justify-center py-3 px-2 border-b-4 hover:bg-surface-variant/20 transition-colors">
-<span class="material-symbols-outlined mb-1">image</span>
-<span class="text-[12px] font-bold">保存图片</span>
-</button>
-<!-- Save as PDF -->
-<button class="tactile-button bg-secondary text-white border-b-on-secondary-fixed-variant rounded-xl flex flex-col items-center justify-center py-3 px-2 border-b-4 shadow-lg hover:brightness-110 transition-all">
-<span class="material-symbols-outlined mb-1">picture_as_pdf</span>
-<span class="text-[12px] font-bold">保存PDF</span>
-</button>
-<!-- Share -->
-<button class="tactile-button bg-surface-container border-b-surface-variant text-primary rounded-xl flex flex-col items-center justify-center py-3 px-2 border-b-4 hover:bg-surface-variant/20 transition-colors">
-<span class="material-symbols-outlined mb-1">share</span>
-<span class="text-[12px] font-bold">分享家人</span>
-</button>
+<!-- Eye Protection Banner -->
+<div class="bg-on-secondary-container/5 rounded-2xl p-4 mt-stack-gap-lg flex items-start gap-3 border border-secondary/10 relative overflow-hidden">
+<div class="bg-secondary p-2 rounded-xl text-white">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
 </div>
-<!-- Safety Space for Home Indicator -->
-<div class="h-4"></div>
-</nav>
+<div class="flex-1">
+<p class="font-label-lg text-on-secondary-container">已自动优化为护眼打印模式</p>
+<p class="text-label-sm text-outline mt-1 leading-relaxed">点击上方字帖即可保存图片，建议使用彩色打印。</p>
+</div>
+<div class="absolute -right-4 -top-4 w-20 h-20 backpack-float opacity-20">
+<img class="w-full h-full object-contain" alt="绿色书包卡通形象" src="../assets/backpack-character-v2.png"/>
+</div>
+</div>
+</main>
 <!-- Floating Print Settings Tip (Dynamic Interaction) -->
 <div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] bg-white rounded-2xl p-6 shadow-2xl border-2 border-secondary z-[60] hidden" id="print-tip">
 <div class="flex justify-between items-start mb-4">
@@ -319,18 +296,9 @@
             document.getElementById('print-tip').classList.remove('hidden');
         });
 
-        // Add some subtle feedback on button clicks
-        document.querySelectorAll('.tactile-button').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const originalText = btn.innerHTML;
-                if(btn.innerText.includes('保存')) {
-                    btn.innerHTML = `<span class="material-symbols-outlined animate-spin mb-1">sync</span><span class="text-[12px] font-bold">处理中...</span>`;
-                    setTimeout(() => {
-                        btn.innerHTML = originalText;
-                    }, 2000);
-                }
-            });
-        });
     </script>
 <script src="../shared.js"></script>
+<script src="../worksheet-download.js"></script>
+<script src="../name-worksheet.js"></script>
+<script src="../pinyin-worksheet.js"></script>
 </body></html>
